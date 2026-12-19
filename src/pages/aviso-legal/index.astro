@@ -1,0 +1,18 @@
+---
+import Texto from '../../layouts/Texto.astro';
+import { SITIO } from '../../consts';
+---
+<Texto titulo="Aviso legal" descripcion="Datos del titular de ogiterapia.com." noindex>
+  <p class="borrador">Borrador: faltan los datos fiscales del titular.</p>
+  <h2>Titular</h2>
+  <ul>
+    <li>Nombre o razón social: <span class="pendiente">pendiente</span></li>
+    <li>NIF: <span class="pendiente">pendiente</span></li>
+    <li>Domicilio: <span class="pendiente">pendiente</span></li>
+    <li>Correo: <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a></li>
+  </ul>
+  <h2>Uso del sitio</h2>
+  <p>Este sitio informa sobre los talleres de pan de ogiterapia y permite reservar plaza. Los textos, fotos y hojas de mano son de ogiterapia salvo que se indique otra cosa; puedes usar las hojas de mano para tu uso personal citando la fuente.</p>
+  <h2>Pagos</h2>
+  <p>Los pagos se procesan en Stripe. Este sitio no recibe ni guarda los datos de tu tarjeta.</p>
+</Texto>

@@ -23,6 +23,7 @@ const imagenAbs = imagen ? new URL(imagen, Astro.site).href : undefined;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{tituloCompleto}</title>
     <meta name="description" content={descripcion} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={canonica} />
     {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:type" content="website" />

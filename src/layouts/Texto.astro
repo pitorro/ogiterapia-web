@@ -1,0 +1,19 @@
+---
+import Base from './Base.astro';
+interface Props { titulo: string; descripcion: string; noindex?: boolean }
+const { titulo, descripcion, noindex } = Astro.props;
+---
+<Base titulo={titulo} descripcion={descripcion} noindex={noindex}>
+  <article class="wrap texto">
+    <h1>{titulo}</h1>
+    <slot />
+  </article>
+</Base>
+
+<style>
+  .texto { padding-top: 56px; max-width: 760px; }
+  .texto :global(h2) { margin-top: 48px; }
+  .texto :global(.entradilla) { font-size: 21px; line-height: 33px; }
+  .texto :global(.pendiente) { background: var(--ogi-cyan); color: var(--ogi-black); padding: 0 4px; font-family: var(--head); font-weight: 600; }
+  .texto :global(.borrador) { border-left: 6px solid var(--ogi-cyan); padding: 4px 0 4px 20px; font-family: var(--head); font-size: 16px; }
+</style>

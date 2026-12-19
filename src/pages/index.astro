@@ -1,14 +1,174 @@
 ---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import TarjetaTaller from '../components/TarjetaTaller.astro';
+import { todosLosTalleres, esFuturo, fechaTexto } from '../lib/talleres';
+import { SITIO } from '../consts';
+
+import Rayos from '../assets/rayos.svg';
+import hogaza from '../content/talleres/22-de-junio-curso-de-pan-en-basquery-pan-en-casa-con-masa-madre/img/IMG_1442-e1553453725201.jpg';
+import mezclar from '../content/talleres/taller-pan-rustico-basquery/img/IMG_1886.jpg';
+import bolear from '../content/talleres/taller-pan-rustico-basquery/img/IMG_1888.jpg';
+import moldes from '../content/talleres/taller-pan-rustico-basquery/img/IMG_1891.jpg';
+import fermentar from '../content/talleres/pan-de-semillas-y-pan-de-maiz/img/IMG-8359.jpg';
+import hornear from '../content/talleres/taller-pan-rustico-basquery/img/IMG_1894.jpg';
+import llevar from '../content/talleres/taller-pan-rustico-basquery/img/IMG_1898.jpg';
+
+const talleres = await todosLosTalleres();
+const proximo = talleres.filter(esFuturo).at(-1);
+const ultimos = talleres.filter((t) => !esFuturo(t)).slice(0, 3);
+const colaboradores = await getCollection('colaboradores');
+
+// Una mañana de taller: secuencia real del proceso (los talleres son de 9:00 a 14:00)
+const pasos = [
+  { hora: '9:00', titulo: 'Mezclas', texto: 'Harina, agua, sal y masa madre. Cada persona prepara su propia masa.', foto: mezclar, alt: 'Participantes mezclando la masa en boles en la mesa del obrador' },
+  { titulo: 'Amasas y boleas', texto: 'Aprendes a sentir la masa con las manos, sin miedo a que se pegue.', foto: bolear, alt: 'Manos boleando masas de pan sobre la mesa de madera' },
+  { titulo: 'Formas', texto: 'Hogaza, molde o barra: cada forma tiene su truco.', foto: moldes, alt: 'Participantes colocando las masas en moldes' },
+  { titulo: 'Fermenta', texto: 'Mientras sube, hablamos de masa madre: cómo cuidarla y alimentarla.', foto: fermentar, alt: 'Masas en moldes con un corte, listas para el horno' },
+  { titulo: 'Horneas', texto: 'En el horno del obrador y en uno como el de tu casa.', foto: hornear, alt: 'Panes recién horneados sobre una rejilla' },
+  { hora: '14:00', titulo: 'Te lo llevas', texto: 'Tu pan, tu masa madre y una masa empezada para terminar en casa.', foto: llevar, alt: 'Una hogaza de pan sujeta en la mano' },
+];
+
+// Tira de fotos: una por taller pasado, con portada
+const tira = talleres.filter((t) => !esFuturo(t) && t.data.portada).slice(0, 8);
 ---
-<Base noindex>
-  <section class="wrap portada">
-    <h1>Pan en casa, <span>con masa madre</span></h1>
-    <p>La nueva web de ogiterapia está en obras. Muy pronto, los próximos talleres, los que ya hemos hecho y sus hojas de mano.</p>
+<Base descripcion="Talleres prácticos de pan con masa madre en Bilbao: aprende a hacer buen pan en casa, con tus manos y tu horno.">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="sol" aria-hidden="true">
+        <Rayos class="rayos" />
+        <Image src={hogaza} alt="" class="pan" width={900} widths={[450, 900]} sizes="(max-width: 860px) 60vw, 450px" loading="eager" fetchpriority="high" />
+      </div>
+      <div class="hero-texto">
+        <h1>Pan hecho con tus manos</h1>
+        <p>Talleres prácticos de pan con masa madre en Bilbao. Amasas, formas y horneas tú, y te vas con tu pan, tu masa madre y una hoja de mano para repetirlo en casa.</p>
+        <p class="acciones">
+          <a class="boton claro" href="/talleres/">Ver los talleres</a>
+          <a class="enlace-ig" href={SITIO.instagram} rel="me">Fechas nuevas en {SITIO.instagramUsuario}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="manana" aria-labelledby="titulo-manana">
+    <div class="wrap">
+      <h2 id="titulo-manana">Una mañana de taller</h2>
+      <p class="sub">Cinco horas, doce personas como máximo y las manos en la masa desde el primer minuto.</p>
+    </div>
+    <ol class="pasos" tabindex="0" aria-label="Pasos de una mañana de taller, desplazable en horizontal">
+      {pasos.map((p) => (
+        <li>
+          <Image src={p.foto} alt={p.alt} width={640} widths={[320, 640]} sizes="(max-width: 720px) 78vw, 320px" />
+          <p class="hora">{p.hora ?? ''}</p>
+          <h3>{p.titulo}</h3>
+          <p>{p.texto}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap proximo" aria-labelledby="titulo-proximo">
+    <h2 id="titulo-proximo">Próximo taller</h2>
+    {proximo ? (
+      <div class="proximo-taller">
+        <h3><a href={`/talleres/${proximo.id}/`}>{proximo.data.titulo}</a></h3>
+        <p>{fechaTexto(proximo)}, {proximo.data.lugar}.</p>
+        <a class="boton" href={`/talleres/${proximo.id}/`}>Ver el taller y reservar</a>
+      </div>
+    ) : (
+      <div class="proximo-taller">
+        <p class="grande">Estoy preparando las próximas fechas.</p>
+        <p>Las anuncio primero en Instagram. Si quieres que te avise, escríbeme a <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a>.</p>
+        <a class="boton" href={SITIO.instagram} rel="me">Ver {SITIO.instagramUsuario} en Instagram</a>
+      </div>
+    )}
+  </section>
+
+  <section class="banda" aria-labelledby="titulo-ultimos">
+    <div class="wrap">
+      <div class="cabeza">
+        <h2 id="titulo-ultimos">Últimos talleres</h2>
+        <a href="/talleres/">Todos los talleres</a>
+      </div>
+      <div class="rejilla">{ultimos.map((t) => <TarjetaTaller taller={t} />)}</div>
+    </div>
+  </section>
+
+  <section class="tira" aria-label="Fotos de talleres anteriores">
+    <ul>
+      {tira.map((t) => (
+        <li>
+          <a href={`/talleres/${t.id}/`}>
+            <Image src={t.data.portada!.src} alt={`${t.data.portada!.alt} (${t.data.titulo})`} width={480} widths={[240, 480]} sizes="240px" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap colaboradores" aria-labelledby="titulo-colab">
+    <h2 id="titulo-colab">Obradores que nos abren la puerta</h2>
+    <ul>
+      {colaboradores.map((c) => (
+        <li>
+          {c.data.logo
+            ? <Image src={c.data.logo} alt={c.data.nombre} height={72} class="logo" />
+            : <span class="nombre">{c.data.nombre}</span>}
+          <p>{c.data.descripcion}</p>
+          {(c.data.web || c.data.instagram) && <a href={c.data.web ?? c.data.instagram}>Visitar {c.data.nombre}</a>}
+        </li>
+      ))}
+    </ul>
   </section>
 </Base>
 
 <style>
-  .portada { padding-top: 72px; }
-  h1 span { display: block; }
+  .hero { background: var(--ogi-maroon); color: var(--ogi-white); overflow: hidden; }
+  .hero-in { position: relative; min-height: min(86vh, 820px); display: flex; align-items: flex-end; padding-top: 48px; padding-bottom: 64px; }
+  .sol { position: absolute; top: 50%; right: -22%; width: min(76vw, 940px); aspect-ratio: 245 / 241; transform: translateY(-54%); color: var(--ogi-cyan); }
+  .sol :global(.rayos) { width: 100%; height: 100%; display: block; }
+  .sol :global(.pan) { position: absolute; left: 24.5%; top: 25.6%; width: 50.6%; height: 51.4%; border-radius: 50%; object-fit: cover; }
+  .hero-texto { position: relative; max-width: 620px; }
+  h1 { font-size: clamp(56px, 9.2vw, 132px); line-height: .86; letter-spacing: -.045em; margin: 0 0 28px; text-wrap: balance; }
+  .hero-texto p { font-size: 19px; line-height: 30px; max-width: 46ch; }
+  .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 28px; }
+  .enlace-ig { font-family: var(--head); font-weight: 600; color: var(--ogi-white); }
+
+  .manana { padding-top: 88px; }
+  .sub { font-size: 19px; }
+  .pasos { list-style: none; margin: 32px 0 0; padding: 0 max(24px, calc((100vw - var(--wrap)) / 2 + 24px)) 16px; display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(24px, calc((100vw - var(--wrap)) / 2 + 24px)); }
+  .pasos li { flex: 0 0 min(78vw, 320px); scroll-snap-align: start; position: relative; border-top: 6px solid var(--accent); padding-top: 16px; }
+  .pasos :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .hora { font-family: var(--head); font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -.03em; min-height: 40px; margin: 16px 0 4px; }
+  .pasos h3 { margin: 0 0 6px; font-size: 24px; }
+  .pasos p:last-child { font-size: 16px; line-height: 25px; }
+
+  .proximo { padding-top: 88px; }
+  .proximo-taller { border-left: 6px solid var(--accent); padding: 4px 0 4px 28px; }
+  .proximo-taller h3 { font-size: clamp(26px, 3.5vw, 36px); margin: 0 0 8px; }
+  .proximo-taller h3 a { text-decoration: none; }
+  .grande { font-family: var(--head); font-weight: 700; font-size: clamp(24px, 3vw, 32px); line-height: 1.15; }
+
+  .banda { background: var(--sunken); margin-top: 96px; padding: 72px 0 80px; }
+  .cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .cabeza a { font-family: var(--head); font-weight: 700; }
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 32px 24px; }
+
+  .tira { background: var(--ogi-maroon); padding: 10px 0; }
+  .tira ul { list-style: none; margin: 0; padding: 0 10px; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .tira li { flex: 0 0 auto; scroll-snap-align: start; }
+  .tira :global(img) { width: 240px; height: 240px; object-fit: cover; }
+  .tira a:focus-visible { outline-offset: -3px; }
+
+  .colaboradores { padding-top: 88px; }
+  .colaboradores ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px; }
+  .colaboradores :global(.logo) { height: 72px; width: auto; margin-bottom: 12px; }
+  .nombre { display: block; font-family: var(--head); font-weight: 800; font-size: 32px; letter-spacing: -.02em; line-height: 72px; margin-bottom: 12px; }
+  .colaboradores a { font-family: var(--head); font-weight: 600; }
+
+  @media (max-width: 860px) {
+    .hero-in { min-height: 0; flex-direction: column; align-items: stretch; padding-top: 0; }
+    .sol { position: relative; top: auto; right: auto; transform: none; width: 118%; margin: -6% -9% -4%; align-self: center; }
+  }
 </style>

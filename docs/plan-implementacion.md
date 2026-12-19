@@ -50,7 +50,9 @@ Hecho: 10 fichas (9 de la web antigua, con dos parejas anuncio + crónica unidas
 
 **Comprobación**: la compilación valida todas las fichas contra el esquema; están todas las entradas de talleres antiguas (unidas cuando toca) más la de diciembre de 2026, y todas tienen portada.
 
-## 3. Páginas y diseño
+## 3. Páginas y diseño ✅ (19/12/2026)
+
+Hecho: portada con el sol del logo a lo grande y el recorrido «Una mañana de taller»; fichas sin precio en los talleres pasados, con bloque de reserva según el estado, visor de fotos en React y datos `Event`; /sobre/, /condiciones/, /aviso-legal/ y /privacidad/ como borradores (los datos fiscales salen marcados como pendientes); favicon y `robots.txt`. Lighthouse en móvil de la portada: rendimiento 99, accesibilidad 100, buenas prácticas 96, SEO 100. Pendiente de Edu: revisar textos y dar los datos fiscales.
 
 - **Portada**: presentación, próximo taller (o «Próximamente»), últimos talleres, galería y colaboradores.
 - **/talleres/**: próximos arriba y archivo de pasados por temporada.

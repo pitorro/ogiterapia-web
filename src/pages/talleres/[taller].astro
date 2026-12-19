@@ -3,6 +3,9 @@ import { Image, getImage } from 'astro:assets';
 import { getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { todosLosTalleres, fechaTexto } from '../../lib/talleres';
+import Galeria from '../../components/Galeria';
+import { fotosParaGaleria } from '../../lib/imagenes';
+import { SITIO } from '../../consts';
 
 export async function getStaticPaths() {
   const talleres = await todosLosTalleres();
@@ -13,9 +16,25 @@ const { taller } = Astro.props;
 const d = taller.data;
 const colaborador = d.colaborador ? await getEntry(d.colaborador) : undefined;
 const { Content } = await render(taller);
+const galeria = await fotosParaGaleria(d.fotos);
+const futuro = d.estado !== 'pasado';
+const eventoLD = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: d.titulo,
+  description: d.resumen,
+  startDate: d.fecha.toISOString().slice(0, 10),
+  endDate: (d.fechaFin ?? d.fecha).toISOString().slice(0, 10),
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: { '@type': 'Place', name: d.lugar, address: d.lugar },
+  organizer: { '@type': 'Organization', name: 'ogiterapia', url: Astro.site?.href },
+  ...(futuro && d.precio && d.enlacePago ? { offers: { '@type': 'Offer', price: d.precio, priceCurrency: 'EUR', url: d.enlacePago, availability: d.estado === 'abierto' ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut' } } : {}),
+};
 const og = d.portada ? await getImage({ src: d.portada.src, width: 1200, format: 'jpg' }) : undefined;
 ---
 <Base titulo={`${d.titulo} · ${fechaTexto(taller)}`} descripcion={d.resumen} imagen={og?.src}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify({ ...eventoLD, ...(og ? { image: new URL(og.src, Astro.site).href } : {}) })} />
   <article class="wrap ficha">
     <p class="migas"><a href="/talleres/">Talleres</a></p>
     <h1>{d.titulo}</h1>
@@ -23,9 +42,34 @@ const og = d.portada ? await getImage({ src: d.portada.src, width: 1200, format:
       <div><dt>Fecha</dt><dd>{fechaTexto(taller)}</dd></div>
       {d.horario && <div><dt>Horario</dt><dd>{d.horario}</dd></div>}
       <div><dt>Lugar</dt><dd>{d.lugar}</dd></div>
-      {d.precio && <div><dt>Precio</dt><dd>{d.precio} € por persona</dd></div>}
+      {d.precio && d.estado !== 'pasado' && <div><dt>Precio</dt><dd>{d.precio} € por persona</dd></div>}
       {d.plazas && <div><dt>Grupo</dt><dd>{d.plazas} personas como máximo</dd></div>}
     </dl>
+
+    {futuro && (
+      <section class={`reserva ${d.estado}`} aria-labelledby="titulo-reserva">
+        <h2 id="titulo-reserva" class="visually-hidden">Reserva</h2>
+        {d.estado === 'abierto' && d.enlacePago && (
+          <>
+            <p>Quedan plazas. El pago se hace con tarjeta o Bizum en una página segura de Stripe.</p>
+            <a class="boton" href={d.enlacePago}>Reservar plaza</a>
+            <p class="nota">Al reservar aceptas las <a href="/condiciones/">condiciones de reserva y cancelación</a>.</p>
+          </>
+        )}
+        {d.estado === 'completo' && (
+          <>
+            <p class="grande">Taller completo</p>
+            <p>Si se libera una plaza, avisaré por orden a quien esté en la lista de espera. El formulario estará aquí muy pronto; mientras, escríbeme a <a href={`mailto:${SITIO.email}?subject=${encodeURIComponent('Lista de espera: ' + d.titulo)}`}>{SITIO.email}</a>.</p>
+          </>
+        )}
+        {(d.estado === 'proximamente' || (d.estado === 'abierto' && !d.enlacePago)) && (
+          <>
+            <p class="grande">Reservas muy pronto</p>
+            <p>Anunciaré la apertura en <a href={SITIO.instagram}>{SITIO.instagramUsuario}</a>.</p>
+          </>
+        )}
+      </section>
+    )}
 
     {d.portada && <Image src={d.portada.src} alt={d.portada.alt} widths={[720, 1120, 1600]} sizes="(max-width: 1120px) 100vw, 1072px" class="portada" width={1600} />}
 
@@ -37,19 +81,15 @@ const og = d.portada ? await getImage({ src: d.portada.src, width: 1200, format:
         <p>Todo lo que vimos en el taller, para repetirlo en casa.</p>
         <p class="botones">
           {d.hoja.pagina && <a class="boton" href={d.hoja.pagina}>Leer la hoja de mano</a>}
-          {d.hoja.pdf && <a class="boton secundario" href={d.hoja.pdf}>Descargar en PDF</a>}
+          {d.hoja.pdf && <a class="boton borde" href={d.hoja.pdf}>Descargar en PDF</a>}
         </p>
       </section>
     )}
 
-    {d.fotos.length > 0 && (
+    {galeria.length > 0 && (
       <section aria-labelledby="fotos">
         <h2 id="fotos">Fotos</h2>
-        <ul class="galeria">
-          {d.fotos.map((f) => (
-            <li><Image src={f.src} alt={f.alt} width={720} widths={[360, 720]} sizes="(max-width: 720px) 50vw, 360px" /></li>
-          ))}
-        </ul>
+        <Galeria client:visible fotos={galeria} titulo={d.titulo} />
       </section>
     )}
 
@@ -70,14 +110,16 @@ const og = d.portada ? await getImage({ src: d.portada.src, width: 1200, format:
   .datos div { border-left: 3px solid var(--accent); padding-left: 12px; }
   dt { font-size: 14px; color: var(--muted); }
   dd { margin: 0; font-size: 18px; font-weight: 600; }
-  .ficha :global(.portada) { width: 100%; max-height: 560px; object-fit: cover; border-radius: 4px; margin-bottom: 40px; }
+  .ficha :global(.portada) { width: 100%; max-height: 560px; object-fit: cover; margin-bottom: 40px; }
   .texto { max-width: 68ch; }
   section { margin-top: 56px; }
-  .hoja { background: var(--sunken); padding: 24px 28px; border-radius: 4px; }
+  .hoja { background: var(--sunken); padding: 28px 32px; }
   .botones { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
-  .boton { display: inline-block; font-family: var(--head); font-weight: 700; padding: 12px 20px; background: var(--ink); color: var(--surface); text-decoration: none; border-radius: 4px; }
-  .boton.secundario { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
-  .galeria { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-  .galeria :global(img) { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+  .reserva { margin: 0 0 40px; padding: 24px 28px; background: var(--ogi-maroon); color: var(--ogi-white); }
+  .reserva a:not(.boton) { color: var(--ogi-white); }
+  .reserva .boton { background: var(--ogi-cyan); color: var(--ogi-black); }
+  .reserva .boton:hover { background: var(--ogi-white); }
+  .reserva .grande { font-family: var(--head); font-weight: 800; font-size: 28px; margin-bottom: 8px; }
+  .reserva .nota { font-size: 15px; margin: 12px 0 0; }
   .colaborador { margin-top: 48px; font-family: var(--head); color: var(--muted); }
 </style>

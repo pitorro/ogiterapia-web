@@ -1,0 +1,22 @@
+---
+import Texto from '../../layouts/Texto.astro';
+import { SITIO } from '../../consts';
+---
+<Texto titulo="Condiciones de reserva" descripcion="Cómo se reserva una plaza en los talleres de ogiterapia y qué pasa si cancelas.">
+  <p class="borrador">Borrador pendiente de revisión por Edu.</p>
+  <h2>Reserva y pago</h2>
+  <p>La plaza queda reservada al completar el pago con tarjeta o Bizum en la página segura de Stripe. Recibirás un correo de confirmación con el recibo. Unos días antes del taller te escribiré con los detalles.</p>
+  <h2>Si no puedes venir</h2>
+  <ul>
+    <li>Hasta 7 días antes del taller: te devuelvo el importe completo.</li>
+    <li>Con menos de 7 días: puedes ceder tu plaza a otra persona avisándome por correo. Si alguien de la lista de espera ocupa tu plaza, también te devuelvo el importe.</li>
+    <li>En otro caso no hay devolución.</li>
+  </ul>
+  <p>Para cancelar escribe a <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a>.</p>
+  <h2>Si el taller se cancela</h2>
+  <p>Si tengo que cancelar el taller, por ejemplo por no llegar a un mínimo de personas, te devuelvo el importe completo o, si lo prefieres, te guardo la plaza para la siguiente fecha.</p>
+  <h2>Lista de espera</h2>
+  <p>Cuando un taller está completo puedes apuntarte a la lista de espera. Si se libera una plaza aviso por orden de inscripción y la plaza es para quien primero la pague.</p>
+  <h2>Alergias e intolerancias</h2>
+  <p>En el obrador se trabaja con harinas de trigo y otros cereales con gluten, semillas, frutos secos, huevo y lácteos. Si tienes alguna alergia, avísame antes de reservar.</p>
+</Texto>

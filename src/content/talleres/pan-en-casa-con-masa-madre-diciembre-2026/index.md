@@ -10,6 +10,6 @@ hoja:
   pagina: /talleres/pan-en-casa-con-masa-madre-diciembre-2026/hoja/
 ---
 
-Dos días en el obrador de Amasarte Labea para hacer pan en casa con masa madre: conceptos básicos, cómo se comportan las harinas y su hidratación, y cuatro ejemplos para repetirlo en casa (en directo en el mismo día, con nevera de 8 a 10 horas, con nevera de 24 horas y con harina panadera al 65 %), con el horneado igual en los cuatro.
+Dos días en el obrador de Amasarte Labea para hacer pan en casa con masa madre: conceptos básicos, cómo se comportan las harinas y su hidratación, y cuatro ejemplos para repetirlo en casa (en directo en el mismo día, con nevera de 8 a 10 horas, con nevera de 24 horas y con harina panadera al 65 %), con el horneado igual en los cuatro.
 
 Toda la teoría y las fórmulas están en la hoja de mano.

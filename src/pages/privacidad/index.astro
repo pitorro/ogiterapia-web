@@ -1,0 +1,20 @@
+---
+import Texto from '../../layouts/Texto.astro';
+import { SITIO } from '../../consts';
+---
+<Texto titulo="Privacidad" descripcion="Qué datos personales trata ogiterapia y para qué." noindex>
+  <p class="borrador">Borrador pendiente de revisión: faltan los datos fiscales del responsable.</p>
+  <h2>Responsable</h2>
+  <p><span class="pendiente">Nombre y NIF pendientes</span>. Contacto: <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a>.</p>
+  <h2>Qué datos y para qué</h2>
+  <ul>
+    <li><strong>Reservas:</strong> nombre, correo y teléfono que das al pagar en Stripe, para gestionar tu plaza y avisarte de cambios en el taller. Se conservan mientras sea necesario por obligaciones fiscales.</li>
+    <li><strong>Lista de espera:</strong> nombre y correo, solo para avisarte si se libera una plaza en ese taller. Se borran cuando el taller termina.</li>
+    <li><strong>Correo:</strong> lo que me escribas, para contestarte.</li>
+  </ul>
+  <p>No uso tus datos para publicidad ni los cedo a terceros, salvo a Stripe (pagos) e IONOS (alojamiento y correo), que los tratan por cuenta de ogiterapia.</p>
+  <h2>Cookies</h2>
+  <p>Este sitio no usa cookies propias ni de analítica. Stripe usa las suyas en su página de pago.</p>
+  <h2>Tus derechos</h2>
+  <p>Puedes pedir acceso, rectificación o borrado de tus datos escribiendo a <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a>. Si no quedas conforme, puedes reclamar ante la Agencia Española de Protección de Datos.</p>
+</Texto>

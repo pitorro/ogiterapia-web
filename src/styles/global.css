@@ -80,3 +80,26 @@ main { flex: 1 0 auto; padding-bottom: 96px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Botones */
+.boton { display: inline-block; font-family: var(--head); font-weight: 700; font-size: 17px; padding: 13px 22px; background: var(--ink); color: var(--surface); text-decoration: none; border: 0; cursor: pointer; }
+.boton:hover { background: var(--muted); }
+.boton.claro { background: var(--ogi-white); color: var(--ogi-maroon); }
+.boton.claro:hover { background: var(--ogi-cyan); }
+.boton.borde { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px currentColor; }
+.boton.borde:hover { background: var(--sunken); }
+
+/* Galería (componente React) */
+.galeria { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 200px), 1fr)); gap: 8px; }
+.galeria button { all: unset; display: block; cursor: zoom-in; width: 100%; }
+.galeria button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.galeria img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.visor { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 16px; border: 0; background: var(--ogi-black); color: var(--ogi-white); }
+.visor[open] { display: grid; grid-template-rows: 1fr auto; gap: 12px; }
+.visor::backdrop { background: transparent; }
+.visor figure { margin: 0; display: grid; grid-template-rows: 1fr auto; min-height: 0; }
+.visor figure img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+.visor figcaption { display: flex; justify-content: space-between; gap: 16px; font-family: var(--head); font-size: 15px; padding-top: 8px; }
+.visor .controles { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.visor .controles button { font: 700 16px var(--head); color: var(--ogi-white); background: transparent; border: 2px solid var(--ogi-white); padding: 10px 18px; cursor: pointer; min-height: 44px; }
+.visor .controles button:hover { background: var(--ogi-white); color: var(--ogi-black); }
