@@ -20,7 +20,7 @@ const colaborador = d.colaborador ? await getEntry(d.colaborador) : undefined;
 const { Content } = await render(taller);
 const galeria = await fotosParaGaleria(d.fotos);
 const futuro = d.estado !== 'pasado';
-const unicas = [...(d.portada ? [d.portada] : []), ...d.fotos].filter((x, i, a) => a.findIndex((y) => y.src.src === x.src.src) === i);
+const unicas = [...(d.portada ? [d.portada] : []), ...d.fotos].filter((x, i, a) => a.findIndex((y) => y.alt === x.alt && y.src.width === x.src.width && y.src.height === x.src.height) === i);
 const carrusel = await fotosParaCarrusel(unicas.slice(0, 6));
 const reservable = d.estado === 'abierto' && d.enlacePago;
 const cta = reservable ? { href: d.enlacePago!, texto: 'Reservar plaza' } : undefined;

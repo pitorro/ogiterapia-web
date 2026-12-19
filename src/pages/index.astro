@@ -8,33 +8,48 @@ import { fotosParaCarrusel } from '../lib/imagenes';
 import { todosLosTalleres, esFuturo, fechaTexto } from '../lib/talleres';
 import { SITIO } from '../consts';
 
-const T = '../content/talleres';
-const img = import.meta.glob<{ default: ImageMetadata }>('../content/talleres/*/img/*', { eager: true });
-const f = (ruta: string, alt: string) => ({ src: img[`${T}/${ruta}`].default, alt });
+import i0 from '../content/talleres/22-de-junio-curso-de-pan-en-basquery-pan-en-casa-con-masa-madre/img/IMG_1442-e1553453725201.jpg';
+import i1 from '../content/talleres/focaccia-y-chapata/img/IMG-9118-1.jpg';
+import i2 from '../content/talleres/taller-pan-rustico-basquery/img/IMG_1894.jpg';
+import i3 from '../content/talleres/bollos-y-brioche/img/2218eb3d-b044-4953-a9cd-627237f0fbb7.jpeg';
+import i4 from '../content/talleres/pan-de-semillas-y-pan-de-maiz/img/IMG-8361.jpg';
+import i5 from '../content/talleres/taller-pan-rustico-basquery/img/IMG_1886.jpg';
+import i6 from '../content/talleres/taller-pan-rustico-basquery/img/IMG_1888.jpg';
+import i7 from '../content/talleres/pan-de-semillas-y-pan-de-maiz/img/IMG-8356.jpg';
+import i8 from '../content/talleres/taller-pan-rustico-basquery/img/IMG_1891.jpg';
+import i9 from '../content/talleres/bollos-y-brioche/img/e381aa75-e363-4d20-bda9-e276c6121f45.jpeg';
+import i10 from '../content/talleres/pan-de-semillas-y-pan-de-maiz/img/IMG-8354.jpg';
+import i11 from '../content/talleres/bollos-y-brioche/img/88d4e344-dd5e-45b5-8824-53481e3fcc1a.jpeg';
+import i12 from '../content/talleres/focaccia-y-chapata/img/IMG-9103.jpg';
+import i13 from '../content/talleres/taller-pan-rustico-basquery/img/IMG_1898.jpg';
+import i14 from '../content/talleres/taller-pan-rustico-basquery/img/IMG_1550-1.jpg';
+import i15 from '../content/talleres/focaccia-y-chapata/img/IMG-9112.jpg';
+
+const f = (src: ImageMetadata, alt: string) => ({ src, alt });
 
 const panes = await fotosParaCarrusel([
-  f('22-de-junio-curso-de-pan-en-basquery-pan-en-casa-con-masa-madre/img/IMG_1442-e1553453725201.jpg', 'Cuatro hogazas de masa madre con greñas y decoraciones de espiga'),
-  f('focaccia-y-chapata/img/IMG-9118-1.jpg', 'Corte de una focaccia con la miga alveolada y sal en escamas'),
-  f('taller-pan-rustico-basquery/img/IMG_1894.jpg', 'Hogazas de pan rústico recién horneadas sobre una rejilla'),
-  f('bollos-y-brioche/img/2218eb3d-b044-4953-a9cd-627237f0fbb7.jpeg', 'Tres bollos de mantequilla rellenos sobre una rejilla'),
-  f('pan-de-semillas-y-pan-de-maiz/img/IMG-8361.jpg', 'Panes de semillas en molde recién horneados'),
+  f(i0, 'Cuatro hogazas de masa madre con greñas y decoraciones de espiga'),
+  f(i1, 'Corte de una focaccia con la miga alveolada y sal en escamas'),
+  f(i2, 'Hogazas de pan rústico recién horneadas sobre una rejilla'),
+  f(i3, 'Tres bollos de mantequilla rellenos sobre una rejilla'),
+  f(i4, 'Panes de semillas en molde recién horneados'),
 ]);
 const manos = await fotosParaCarrusel([
-  f('taller-pan-rustico-basquery/img/IMG_1886.jpg', 'Participantes mezclando la masa en la mesa del obrador'),
-  f('taller-pan-rustico-basquery/img/IMG_1888.jpg', 'Manos boleando las masas de pan sobre la mesa de madera'),
-  f('pan-de-semillas-y-pan-de-maiz/img/IMG-8356.jpg', 'Manos aplanando una masa con semillas'),
-  f('taller-pan-rustico-basquery/img/IMG_1891.jpg', 'Participantes colocando las masas en moldes'),
-  f('bollos-y-brioche/img/e381aa75-e363-4d20-bda9-e276c6121f45.jpeg', 'Pintando con huevo una bandeja de bollos'),
+  f(i5, 'Participantes mezclando la masa en la mesa del obrador'),
+  f(i6, 'Manos boleando las masas de pan sobre la mesa de madera'),
+  f(i7, 'Manos aplanando una masa con semillas'),
+  f(i8, 'Participantes colocando las masas en moldes'),
+  f(i9, 'Pintando con huevo una bandeja de bollos'),
 ]);
 const obrador = await fotosParaCarrusel([
-  f('pan-de-semillas-y-pan-de-maiz/img/IMG-8354.jpg', 'El obrador de Basquery con la mesa preparada para el taller'),
-  f('bollos-y-brioche/img/88d4e344-dd5e-45b5-8824-53481e3fcc1a.jpeg', 'Mesa larga del obrador con bandejas de bollos formados'),
-  f('focaccia-y-chapata/img/IMG-9103.jpg', 'Participantes con boles de harina y agua en la mesa del obrador'),
+  f(i10, 'El obrador de Basquery con la mesa preparada para el taller'),
+  f(i11, 'Mesa larga del obrador con bandejas de bollos formados'),
+  f(i12, 'Participantes con boles de harina y agua en la mesa del obrador'),
 ]);
 const llevas = await fotosParaCarrusel([
-  f('taller-pan-rustico-basquery/img/IMG_1898.jpg', 'Una hogaza de pan rústico sujeta en la mano'),
-  f('taller-pan-rustico-basquery/img/IMG_1550-1.jpg', 'Tarro de masa madre activa, llena de burbujas'),
-  f('focaccia-y-chapata/img/IMG-9112.jpg', 'Cuatro chapatas enharinadas sobre una rejilla'),
+  f(i13, 'Una hogaza de pan rústico sujeta en la mano'),
+  f(i14, 'Tarro de masa madre activa, llena de burbujas'),
+  f(i15, 'Cuatro chapatas enharinadas sobre una rejilla'),
 ]);
 
 const talleres = await todosLosTalleres();
