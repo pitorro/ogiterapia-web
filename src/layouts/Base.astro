@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Cabecera from '../components/Cabecera.astro';
 import Pie from '../components/Pie.astro';
+import BotonFlotante from '../components/BotonFlotante.astro';
 import { SITIO } from '../consts';
 
 interface Props {
@@ -9,9 +10,11 @@ interface Props {
   descripcion?: string;
   imagen?: string;
   noindex?: boolean;
+  /** Botón flotante; por defecto lleva a las próximas fechas. */
+  cta?: { href: string; texto: string } | false;
 }
 
-const { titulo, descripcion = SITIO.descripcion, imagen, noindex = false } = Astro.props;
+const { titulo, descripcion = SITIO.descripcion, imagen, noindex = false, cta = { href: '/talleres/#proximos', texto: 'Próximas fechas' } } = Astro.props;
 const tituloCompleto = titulo ? `${titulo} · ${SITIO.nombre}` : `${SITIO.nombre} · Talleres de pan y masa madre`;
 const canonica = new URL(Astro.url.pathname, Astro.site);
 const imagenAbs = imagen ? new URL(imagen, Astro.site).href : undefined;
@@ -33,7 +36,7 @@ const imagenAbs = imagen ? new URL(imagen, Astro.site).href : undefined;
     <meta property="og:description" content={descripcion} />
     <meta property="og:url" content={canonica} />
     {imagenAbs && <meta property="og:image" content={imagenAbs} />}
-    <meta name="theme-color" content="#4a1815" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <slot name="head" />
   </head>
@@ -44,5 +47,6 @@ const imagenAbs = imagen ? new URL(imagen, Astro.site).href : undefined;
       <slot />
     </main>
     <Pie />
+    {cta && <BotonFlotante {...cta} />}
   </body>
 </html>

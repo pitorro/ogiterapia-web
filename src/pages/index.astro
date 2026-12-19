@@ -1,174 +1,161 @@
 ---
-import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Carrusel from '../components/Carrusel';
 import TarjetaTaller from '../components/TarjetaTaller.astro';
+import Preguntas from '../components/Preguntas.astro';
+import { fotosParaCarrusel } from '../lib/imagenes';
 import { todosLosTalleres, esFuturo, fechaTexto } from '../lib/talleres';
 import { SITIO } from '../consts';
 
-import Rayos from '../assets/rayos.svg';
-import hogaza from '../content/talleres/22-de-junio-curso-de-pan-en-basquery-pan-en-casa-con-masa-madre/img/IMG_1442-e1553453725201.jpg';
-import mezclar from '../content/talleres/taller-pan-rustico-basquery/img/IMG_1886.jpg';
-import bolear from '../content/talleres/taller-pan-rustico-basquery/img/IMG_1888.jpg';
-import moldes from '../content/talleres/taller-pan-rustico-basquery/img/IMG_1891.jpg';
-import fermentar from '../content/talleres/pan-de-semillas-y-pan-de-maiz/img/IMG-8359.jpg';
-import hornear from '../content/talleres/taller-pan-rustico-basquery/img/IMG_1894.jpg';
-import llevar from '../content/talleres/taller-pan-rustico-basquery/img/IMG_1898.jpg';
+const T = '../content/talleres';
+const img = import.meta.glob<{ default: ImageMetadata }>('../content/talleres/*/img/*', { eager: true });
+const f = (ruta: string, alt: string) => ({ src: img[`${T}/${ruta}`].default, alt });
+
+const panes = await fotosParaCarrusel([
+  f('22-de-junio-curso-de-pan-en-basquery-pan-en-casa-con-masa-madre/img/IMG_1442-e1553453725201.jpg', 'Cuatro hogazas de masa madre con greñas y decoraciones de espiga'),
+  f('focaccia-y-chapata/img/IMG-9118-1.jpg', 'Corte de una focaccia con la miga alveolada y sal en escamas'),
+  f('taller-pan-rustico-basquery/img/IMG_1894.jpg', 'Hogazas de pan rústico recién horneadas sobre una rejilla'),
+  f('bollos-y-brioche/img/2218eb3d-b044-4953-a9cd-627237f0fbb7.jpeg', 'Tres bollos de mantequilla rellenos sobre una rejilla'),
+  f('pan-de-semillas-y-pan-de-maiz/img/IMG-8361.jpg', 'Panes de semillas en molde recién horneados'),
+]);
+const manos = await fotosParaCarrusel([
+  f('taller-pan-rustico-basquery/img/IMG_1886.jpg', 'Participantes mezclando la masa en la mesa del obrador'),
+  f('taller-pan-rustico-basquery/img/IMG_1888.jpg', 'Manos boleando las masas de pan sobre la mesa de madera'),
+  f('pan-de-semillas-y-pan-de-maiz/img/IMG-8356.jpg', 'Manos aplanando una masa con semillas'),
+  f('taller-pan-rustico-basquery/img/IMG_1891.jpg', 'Participantes colocando las masas en moldes'),
+  f('bollos-y-brioche/img/e381aa75-e363-4d20-bda9-e276c6121f45.jpeg', 'Pintando con huevo una bandeja de bollos'),
+]);
+const obrador = await fotosParaCarrusel([
+  f('pan-de-semillas-y-pan-de-maiz/img/IMG-8354.jpg', 'El obrador de Basquery con la mesa preparada para el taller'),
+  f('bollos-y-brioche/img/88d4e344-dd5e-45b5-8824-53481e3fcc1a.jpeg', 'Mesa larga del obrador con bandejas de bollos formados'),
+  f('focaccia-y-chapata/img/IMG-9103.jpg', 'Participantes con boles de harina y agua en la mesa del obrador'),
+]);
+const llevas = await fotosParaCarrusel([
+  f('taller-pan-rustico-basquery/img/IMG_1898.jpg', 'Una hogaza de pan rústico sujeta en la mano'),
+  f('taller-pan-rustico-basquery/img/IMG_1550-1.jpg', 'Tarro de masa madre activa, llena de burbujas'),
+  f('focaccia-y-chapata/img/IMG-9112.jpg', 'Cuatro chapatas enharinadas sobre una rejilla'),
+]);
 
 const talleres = await todosLosTalleres();
 const proximo = talleres.filter(esFuturo).at(-1);
-const ultimos = talleres.filter((t) => !esFuturo(t)).slice(0, 3);
+const anteriores = talleres.filter((t) => !esFuturo(t)).slice(0, 6);
 const colaboradores = await getCollection('colaboradores');
 
-// Una mañana de taller: secuencia real del proceso (los talleres son de 9:00 a 14:00)
-const pasos = [
-  { hora: '9:00', titulo: 'Mezclas', texto: 'Harina, agua, sal y masa madre. Cada persona prepara su propia masa.', foto: mezclar, alt: 'Participantes mezclando la masa en boles en la mesa del obrador' },
-  { titulo: 'Amasas y boleas', texto: 'Aprendes a sentir la masa con las manos, sin miedo a que se pegue.', foto: bolear, alt: 'Manos boleando masas de pan sobre la mesa de madera' },
-  { titulo: 'Formas', texto: 'Hogaza, molde o barra: cada forma tiene su truco.', foto: moldes, alt: 'Participantes colocando las masas en moldes' },
-  { titulo: 'Fermenta', texto: 'Mientras sube, hablamos de masa madre: cómo cuidarla y alimentarla.', foto: fermentar, alt: 'Masas en moldes con un corte, listas para el horno' },
-  { titulo: 'Horneas', texto: 'En el horno del obrador y en uno como el de tu casa.', foto: hornear, alt: 'Panes recién horneados sobre una rejilla' },
-  { hora: '14:00', titulo: 'Te lo llevas', texto: 'Tu pan, tu masa madre y una masa empezada para terminar en casa.', foto: llevar, alt: 'Una hogaza de pan sujeta en la mano' },
+const preguntas = [
+  { p: '¿Hace falta experiencia?', r: '<p>No. Los talleres están pensados para empezar desde cero, y quien ya hace pan en casa siempre se lleva algún truco nuevo.</p>' },
+  { p: '¿Cuánto dura y cuántas personas somos?', r: '<p>Una mañana, normalmente de 9:00 a 14:00, con doce personas como máximo para que todo el mundo pueda amasar, formar y preguntar.</p>' },
+  { p: '¿Qué me llevo a casa?', r: '<p>El pan que hayas hecho, un poco de masa madre para seguir en casa y la hoja de mano con las recetas, los tiempos y las temperaturas.</p>' },
+  { p: '¿Cómo reservo una plaza?', r: '<p>Desde la página de cada taller, con tarjeta o Bizum. La plaza queda reservada en cuanto se completa el pago.</p>' },
+  { p: '¿Y si el taller está completo?', r: '<p>Puedes apuntarte a la lista de espera. Si se libera una plaza, aviso por orden de inscripción.</p>' },
+  { p: '¿Puedo cancelar?', r: '<p>Sí. Hasta siete días antes te devuelvo el importe; después puedes ceder tu plaza. Lo tienes todo en las <a href="/condiciones/">condiciones de reserva</a>.</p>' },
+  { p: '¿Y si tengo alguna alergia?', r: '<p>En el obrador se trabaja con harinas con gluten, semillas, frutos secos, huevo y lácteos. Escríbeme antes de reservar y lo vemos.</p>' },
 ];
-
-// Tira de fotos: una por taller pasado, con portada
-const tira = talleres.filter((t) => !esFuturo(t) && t.data.portada).slice(0, 8);
 ---
 <Base descripcion="Talleres prácticos de pan con masa madre en Bilbao: aprende a hacer buen pan en casa, con tus manos y tu horno.">
-  <section class="hero">
-    <div class="wrap hero-in">
-      <div class="sol" aria-hidden="true">
-        <Rayos class="rayos" />
-        <Image src={hogaza} alt="" class="pan" width={900} widths={[450, 900]} sizes="(max-width: 860px) 60vw, 450px" loading="eager" fetchpriority="high" />
+  <h1 class="visually-hidden">ogiterapia, talleres de pan con masa madre en Bilbao</h1>
+
+  <div class="baldosas">
+    <section class="fila" aria-labelledby="b1">
+      <div class="baldosa texto">
+        <h2 id="b1" class="etiqueta">Talleres de pan con masa madre</h2>
+        <p class="frase">Mañanas de obrador para aprender a hacer buen pan en casa. Amasas, formas y horneas tú, con tus manos.</p>
+        <p class="etiqueta">Bilbao, desde 2019</p>
       </div>
-      <div class="hero-texto">
-        <h1>Pan hecho con tus manos</h1>
-        <p>Talleres prácticos de pan con masa madre en Bilbao. Amasas, formas y horneas tú, y te vas con tu pan, tu masa madre y una hoja de mano para repetirlo en casa.</p>
-        <p class="acciones">
-          <a class="boton claro" href="/talleres/">Ver los talleres</a>
-          <a class="enlace-ig" href={SITIO.instagram} rel="me">Fechas nuevas en {SITIO.instagramUsuario}</a>
-        </p>
+      <div class="baldosa foto"><Carrusel client:visible fotos={panes} etiqueta="Panes de los talleres" prioridad /></div>
+    </section>
+
+    <section class="fila invertida" aria-labelledby="b2">
+      <div class="baldosa texto">
+        <h2 id="b2" class="etiqueta">¿Cómo es un taller?</h2>
+        <p class="frase">De 9:00 a 14:00 con las manos en la masa: mezclas, amasas, formas, esperas a que fermente y lo horneas.</p>
+        <p class="etiqueta">Cinco horas, doce personas</p>
       </div>
+      <div class="baldosa foto"><Carrusel client:visible fotos={manos} etiqueta="Manos en la masa durante un taller" /></div>
+    </section>
+
+    <section class="fila" aria-labelledby="b3">
+      <div class="baldosa texto">
+        <h2 id="b3" class="etiqueta">¿Dónde?</h2>
+        <p class="frase">En un obrador de verdad, casi siempre el de Basquery en Bilbao, entre sacos de harina, mesas de madera y hornos de panadería.</p>
+        <p class="etiqueta">Obrador de Basquery, Bilbao</p>
+      </div>
+      <div class="baldosa foto"><Carrusel client:visible fotos={obrador} etiqueta="El obrador" /></div>
+    </section>
+
+    <section class="fila invertida" aria-labelledby="b4">
+      <div class="baldosa texto">
+        <h2 id="b4" class="etiqueta">¿Qué te llevas?</h2>
+        <p class="frase">Tu pan, un poco de masa madre para seguir en casa y la hoja de mano con todas las recetas.</p>
+        <p class="etiqueta">Sin experiencia previa</p>
+      </div>
+      <div class="baldosa foto"><Carrusel client:visible fotos={llevas} etiqueta="Lo que te llevas del taller" /></div>
+    </section>
+
+    <section class="fila" aria-label="Quién está detrás y próximo taller">
+      <div class="baldosa texto harina">
+        <h2 class="etiqueta">¿Quién está detrás?</h2>
+        <p class="frase">Soy Edu. Hago pan con masa madre desde hace años y desde 2019 lo comparto en talleres. <em>Ogi</em> significa pan en euskera.</p>
+        <a class="etiqueta" href="/sobre/">Sobre ogiterapia</a>
+      </div>
+      <div class="baldosa texto granate" id="proximo">
+        <h2 class="etiqueta">Próximo taller</h2>
+        {proximo ? (
+          <>
+            <p class="frase"><a href={`/talleres/${proximo.id}/`}>{proximo.data.titulo}</a></p>
+            <a class="boton cian" href={`/talleres/${proximo.id}/`}>{fechaTexto(proximo)}</a>
+          </>
+        ) : (
+          <>
+            <p class="frase">Estoy preparando las próximas fechas. Salen primero en Instagram.</p>
+            <a class="boton cian" href={SITIO.instagram} rel="me">Seguir a {SITIO.instagramUsuario}</a>
+          </>
+        )}
+      </div>
+    </section>
+  </div>
+
+  <section class="seccion" aria-labelledby="titulo-anteriores">
+    <div class="cabeza">
+      <h2 id="titulo-anteriores">Talleres anteriores</h2>
+      <a class="etiqueta" href="/talleres/">Ver todos</a>
     </div>
+    <div class="tarjetas">{anteriores.map((t) => <TarjetaTaller taller={t} />)}</div>
   </section>
 
-  <section class="manana" aria-labelledby="titulo-manana">
-    <div class="wrap">
-      <h2 id="titulo-manana">Una mañana de taller</h2>
-      <p class="sub">Cinco horas, doce personas como máximo y las manos en la masa desde el primer minuto.</p>
+  <section class="seccion" aria-labelledby="titulo-preguntas">
+    <div class="cabeza"><h2 id="titulo-preguntas">Preguntas</h2></div>
+    <Preguntas preguntas={preguntas} />
+  </section>
+
+  <section class="seccion obradores" aria-labelledby="titulo-obradores">
+    <div class="banda">
+      <h2 id="titulo-obradores">Obradores que nos abren la puerta</h2>
+      <ul>
+        {colaboradores.map((c) => (
+          <li>
+            <a href={c.data.web ?? c.data.instagram}>{c.data.nombre}</a>
+            <p>{c.data.descripcion}</p>
+          </li>
+        ))}
+      </ul>
     </div>
-    <ol class="pasos" tabindex="0" aria-label="Pasos de una mañana de taller, desplazable en horizontal">
-      {pasos.map((p) => (
-        <li>
-          <Image src={p.foto} alt={p.alt} width={640} widths={[320, 640]} sizes="(max-width: 720px) 78vw, 320px" />
-          <p class="hora">{p.hora ?? ''}</p>
-          <h3>{p.titulo}</h3>
-          <p>{p.texto}</p>
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <section class="wrap proximo" aria-labelledby="titulo-proximo">
-    <h2 id="titulo-proximo">Próximo taller</h2>
-    {proximo ? (
-      <div class="proximo-taller">
-        <h3><a href={`/talleres/${proximo.id}/`}>{proximo.data.titulo}</a></h3>
-        <p>{fechaTexto(proximo)}, {proximo.data.lugar}.</p>
-        <a class="boton" href={`/talleres/${proximo.id}/`}>Ver el taller y reservar</a>
-      </div>
-    ) : (
-      <div class="proximo-taller">
-        <p class="grande">Estoy preparando las próximas fechas.</p>
-        <p>Las anuncio primero en Instagram. Si quieres que te avise, escríbeme a <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a>.</p>
-        <a class="boton" href={SITIO.instagram} rel="me">Ver {SITIO.instagramUsuario} en Instagram</a>
-      </div>
-    )}
-  </section>
-
-  <section class="banda" aria-labelledby="titulo-ultimos">
-    <div class="wrap">
-      <div class="cabeza">
-        <h2 id="titulo-ultimos">Últimos talleres</h2>
-        <a href="/talleres/">Todos los talleres</a>
-      </div>
-      <div class="rejilla">{ultimos.map((t) => <TarjetaTaller taller={t} />)}</div>
-    </div>
-  </section>
-
-  <section class="tira" aria-label="Fotos de talleres anteriores">
-    <ul>
-      {tira.map((t) => (
-        <li>
-          <a href={`/talleres/${t.id}/`}>
-            <Image src={t.data.portada!.src} alt={`${t.data.portada!.alt} (${t.data.titulo})`} width={480} widths={[240, 480]} sizes="240px" />
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section class="wrap colaboradores" aria-labelledby="titulo-colab">
-    <h2 id="titulo-colab">Obradores que nos abren la puerta</h2>
-    <ul>
-      {colaboradores.map((c) => (
-        <li>
-          {c.data.logo
-            ? <Image src={c.data.logo} alt={c.data.nombre} height={72} class="logo" />
-            : <span class="nombre">{c.data.nombre}</span>}
-          <p>{c.data.descripcion}</p>
-          {(c.data.web || c.data.instagram) && <a href={c.data.web ?? c.data.instagram}>Visitar {c.data.nombre}</a>}
-        </li>
-      ))}
-    </ul>
   </section>
 </Base>
 
 <style>
-  .hero { background: var(--ogi-maroon); color: var(--ogi-white); overflow: hidden; }
-  .hero-in { position: relative; min-height: min(86vh, 820px); display: flex; align-items: flex-end; padding-top: 48px; padding-bottom: 64px; }
-  .sol { position: absolute; top: 50%; right: -22%; width: min(76vw, 940px); aspect-ratio: 245 / 241; transform: translateY(-54%); color: var(--ogi-cyan); }
-  .sol :global(.rayos) { width: 100%; height: 100%; display: block; }
-  .sol :global(.pan) { position: absolute; left: 24.5%; top: 25.6%; width: 50.6%; height: 51.4%; border-radius: 50%; object-fit: cover; }
-  .hero-texto { position: relative; max-width: 620px; }
-  h1 { font-size: clamp(56px, 9.2vw, 132px); line-height: .86; letter-spacing: -.045em; margin: 0 0 28px; text-wrap: balance; }
-  .hero-texto p { font-size: 19px; line-height: 30px; max-width: 46ch; }
-  .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 28px; }
-  .enlace-ig { font-family: var(--head); font-weight: 600; color: var(--ogi-white); }
-
-  .manana { padding-top: 88px; }
-  .sub { font-size: 19px; }
-  .pasos { list-style: none; margin: 32px 0 0; padding: 0 max(24px, calc((100vw - var(--wrap)) / 2 + 24px)) 16px; display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(24px, calc((100vw - var(--wrap)) / 2 + 24px)); }
-  .pasos li { flex: 0 0 min(78vw, 320px); scroll-snap-align: start; position: relative; border-top: 6px solid var(--accent); padding-top: 16px; }
-  .pasos :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-  .hora { font-family: var(--head); font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -.03em; min-height: 40px; margin: 16px 0 4px; }
-  .pasos h3 { margin: 0 0 6px; font-size: 24px; }
-  .pasos p:last-child { font-size: 16px; line-height: 25px; }
-
-  .proximo { padding-top: 88px; }
-  .proximo-taller { border-left: 6px solid var(--accent); padding: 4px 0 4px 28px; }
-  .proximo-taller h3 { font-size: clamp(26px, 3.5vw, 36px); margin: 0 0 8px; }
-  .proximo-taller h3 a { text-decoration: none; }
-  .grande { font-family: var(--head); font-weight: 700; font-size: clamp(24px, 3vw, 32px); line-height: 1.15; }
-
-  .banda { background: var(--sunken); margin-top: 96px; padding: 72px 0 80px; }
-  .cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
-  .cabeza a { font-family: var(--head); font-weight: 700; }
-  .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 32px 24px; }
-
-  .tira { background: var(--ogi-maroon); padding: 10px 0; }
-  .tira ul { list-style: none; margin: 0; padding: 0 10px; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; }
-  .tira li { flex: 0 0 auto; scroll-snap-align: start; }
-  .tira :global(img) { width: 240px; height: 240px; object-fit: cover; }
-  .tira a:focus-visible { outline-offset: -3px; }
-
-  .colaboradores { padding-top: 88px; }
-  .colaboradores ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px; }
-  .colaboradores :global(.logo) { height: 72px; width: auto; margin-bottom: 12px; }
-  .nombre { display: block; font-family: var(--head); font-weight: 800; font-size: 32px; letter-spacing: -.02em; line-height: 72px; margin-bottom: 12px; }
-  .colaboradores a { font-family: var(--head); font-weight: 600; }
-
-  @media (max-width: 860px) {
-    .hero-in { min-height: 0; flex-direction: column; align-items: stretch; padding-top: 0; }
-    .sol { position: relative; top: auto; right: auto; transform: none; width: 118%; margin: -6% -9% -4%; align-self: center; }
-  }
+  .seccion { padding: 96px var(--hueco) 0; }
+  .cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 0 8px 24px; }
+  .cabeza h2 { font-size: clamp(44px, 6vw, 88px); }
+  .tarjetas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px var(--hueco); }
+  @media (max-width: 900px) { .tarjetas { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .tarjetas { grid-template-columns: 1fr; } }
+  .granate a:not(.boton) { color: inherit; text-decoration-thickness: 1px; }
+  .granate .frase a { text-decoration: none; }
+  .granate .frase a:hover { text-decoration: underline; text-underline-offset: 6px; }
+  .banda { background: var(--trigo); border-radius: var(--radio); padding: clamp(32px, 5vw, 64px) clamp(24px, 4vw, 48px); }
+  .banda h2 { font-size: clamp(34px, 4vw, 56px); max-width: 14em; }
+  .banda ul { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; }
+  .banda li a { font: 400 32px/1.1 var(--serif); }
+  .banda li p { margin-top: 10px; max-width: 46ch; }
 </style>

@@ -1,37 +1,35 @@
 ---
 import Logo from '../assets/logo-ogiterapia.svg';
 import { MENU, SITIO } from '../consts';
-
 const actual = Astro.url.pathname;
+const grande = actual === '/';
 ---
 <header class="cabecera">
-  <div class="wrap">
-    <a class="marca" href="/" aria-label="ogiterapia, inicio">
-      <Logo aria-hidden="true" />
-    </a>
-    <nav aria-label="Principal">
-      <ul>
-        {MENU.map(({ href, texto }) => (
-          <li>
-            <a href={href} aria-current={actual.startsWith(href) ? 'page' : undefined}>{texto}</a>
-          </li>
-        ))}
-        <li><a href={SITIO.instagram} rel="me">Instagram</a></li>
-      </ul>
-    </nav>
-  </div>
+  <nav class="barra" aria-label="Principal">
+    <a class="sol" href="/" aria-label="ogiterapia, inicio"><Logo aria-hidden="true" /></a>
+    <ul>
+      {MENU.map(({ href, texto }) => (
+        <li><a class="etiqueta" href={href} aria-current={actual.startsWith(href) ? 'page' : undefined}>{texto}</a></li>
+      ))}
+      <li><a class="etiqueta" href={SITIO.instagram} rel="me">{SITIO.instagramUsuario}</a></li>
+    </ul>
+  </nav>
+  <a class:list={["logotipo", { grande }]} href="/" aria-hidden="true" tabindex="-1">ogiterapia</a>
 </header>
 
 <style>
-  .cabecera { border-bottom: 1px solid var(--rule); background: var(--surface); }
-  .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 92px; }
-  .marca { display: block; color: var(--ink); }
-  .marca :global(svg) { height: 72px; width: auto; display: block; }
-  ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0; padding: 0; font-family: var(--head); font-weight: 600; font-size: 16px; }
-  nav a { text-decoration: none; padding: 8px 0; display: inline-block; }
-  nav a:hover, nav a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
+  .cabecera { padding: 0 var(--hueco); }
+  .barra { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 8px 0; }
+  .sol { display: block; color: var(--granate); }
+  .sol :global(svg) { height: 44px; width: auto; display: block; }
+  ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 24px; margin: 0; padding: 0; }
+  ul a { text-decoration: none; display: inline-block; padding: 10px 0; }
+  ul a:hover, ul a[aria-current='page'] { text-decoration: underline; text-underline-offset: 5px; }
+  .logotipo { display: block; font: 400 15vw/0.8 var(--serif); letter-spacing: -0.035em; text-align: center; text-decoration: none; color: var(--granate); white-space: nowrap; padding: 0 0 0.2em; }
+  .logotipo.grande { font-size: 31.6vw; line-height: .76; padding-bottom: .22em; }
   @media (max-width: 560px) {
-    .wrap { flex-direction: column; align-items: flex-start; padding-top: 12px; padding-bottom: 8px; }
-    .marca :global(svg) { height: 60px; }
+    ul { gap: 0 14px; }
+    ul li:last-child { display: none; }
+    .sol :global(svg) { height: 36px; }
   }
 </style>

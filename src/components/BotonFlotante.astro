@@ -1,0 +1,10 @@
+---
+interface Props { href: string; texto: string }
+const { href, texto } = Astro.props;
+---
+<a class="flotante boton" href={href}>{texto}</a>
+
+<style>
+  .flotante { position: fixed; z-index: 15; left: 50%; bottom: 20px; translate: -50% 0; background: var(--granate); color: var(--blanco); font-size: 18px; padding: 16px 26px; box-shadow: 0 6px 24px rgb(74 24 21 / .28); white-space: nowrap; }
+  .flotante:hover { background: #6b2520; }
+</style>

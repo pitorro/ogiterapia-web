@@ -1,26 +1,19 @@
 ---
 import { SITIO } from '../consts';
-const anio = new Date().getFullYear();
 ---
 <footer class="pie">
-  <div class="wrap">
-    <p>ogiterapia · Talleres de pan y masa madre · {anio}</p>
-    <p>
-      <a href={SITIO.instagram} rel="me">{SITIO.instagramUsuario}</a>{' · '}
-      <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a>
-    </p>
-    <p>
-      <a href="/condiciones/">Condiciones de reserva</a>{' · '}
-      <a href="/aviso-legal/">Aviso legal</a>{' · '}
-      <a href="/privacidad/">Privacidad</a>
-    </p>
-  </div>
+  <a class="etiqueta" href={SITIO.instagram} rel="me">{SITIO.instagramUsuario}</a>
+  <p class="legal">
+    <a class="etiqueta" href="/condiciones/">Condiciones</a>
+    <a class="etiqueta" href="/aviso-legal/">Aviso legal</a>
+    <a class="etiqueta" href="/privacidad/">Privacidad</a>
+  </p>
+  <a class="etiqueta" href={`mailto:${SITIO.email}`}>{SITIO.email}</a>
 </footer>
 
 <style>
-  .pie { margin-top: auto; background: var(--sunken); color: var(--muted); border-top: 1px solid var(--rule); font-family: var(--head); font-size: 14px; line-height: 20px; }
-  .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding-top: 20px; padding-bottom: 20px; }
-  p { margin: 0; max-width: none; }
-  a { color: var(--ink); font-weight: 600; text-decoration: none; }
-  a:hover { text-decoration: underline; }
+  .pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 48px 32px 120px; }
+  .legal { display: flex; gap: 20px; margin: 0; }
+  a { padding: 8px 0; }
+  @media (max-width: 760px) { .pie { flex-direction: column; } }
 </style>

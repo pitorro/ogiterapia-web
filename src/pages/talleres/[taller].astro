@@ -1,10 +1,12 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import { getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { todosLosTalleres, fechaTexto } from '../../lib/talleres';
 import Galeria from '../../components/Galeria';
-import { fotosParaGaleria } from '../../lib/imagenes';
+import Carrusel from '../../components/Carrusel';
+import Logo from '../../assets/logo-ogiterapia.svg';
+import { fotosParaGaleria, fotosParaCarrusel } from '../../lib/imagenes';
 import { SITIO } from '../../consts';
 
 export async function getStaticPaths() {
@@ -18,6 +20,10 @@ const colaborador = d.colaborador ? await getEntry(d.colaborador) : undefined;
 const { Content } = await render(taller);
 const galeria = await fotosParaGaleria(d.fotos);
 const futuro = d.estado !== 'pasado';
+const unicas = [...(d.portada ? [d.portada] : []), ...d.fotos].filter((x, i, a) => a.findIndex((y) => y.src.src === x.src.src) === i);
+const carrusel = await fotosParaCarrusel(unicas.slice(0, 6));
+const reservable = d.estado === 'abierto' && d.enlacePago;
+const cta = reservable ? { href: d.enlacePago!, texto: 'Reservar plaza' } : undefined;
 const eventoLD = {
   '@context': 'https://schema.org',
   '@type': 'Event',
@@ -33,52 +39,61 @@ const eventoLD = {
 };
 const og = d.portada ? await getImage({ src: d.portada.src, width: 1200, format: 'jpg' }) : undefined;
 ---
-<Base titulo={`${d.titulo} · ${fechaTexto(taller)}`} descripcion={d.resumen} imagen={og?.src}>
+<Base titulo={`${d.titulo} · ${fechaTexto(taller)}`} descripcion={d.resumen} imagen={og?.src} cta={cta}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify({ ...eventoLD, ...(og ? { image: new URL(og.src, Astro.site).href } : {}) })} />
-  <article class="wrap ficha">
-    <p class="migas"><a href="/talleres/">Talleres</a></p>
-    <h1>{d.titulo}</h1>
+  <article class="baldosas">
+    <header class="fila">
+      <div class="baldosa texto">
+        <p class="etiqueta"><a href="/talleres/">Talleres</a></p>
+        <h1 class="titulo">{d.titulo}</h1>
+        <p class="etiqueta"><time datetime={d.fecha.toISOString().slice(0, 10)}>{fechaTexto(taller)}</time></p>
+      </div>
+      <div class="baldosa foto">
+        {carrusel.length > 0
+          ? <Carrusel client:visible fotos={carrusel} etiqueta={`Fotos de ${d.titulo}`} prioridad />
+          : <div class="sin-foto"><Logo aria-hidden="true" /><p class="etiqueta">Fotos muy pronto</p></div>}
+      </div>
+    </header>
+
     <dl class="datos">
-      <div><dt>Fecha</dt><dd>{fechaTexto(taller)}</dd></div>
-      {d.horario && <div><dt>Horario</dt><dd>{d.horario}</dd></div>}
-      <div><dt>Lugar</dt><dd>{d.lugar}</dd></div>
-      {d.precio && d.estado !== 'pasado' && <div><dt>Precio</dt><dd>{d.precio} € por persona</dd></div>}
-      {d.plazas && <div><dt>Grupo</dt><dd>{d.plazas} personas como máximo</dd></div>}
+      <div><dt class="etiqueta">Fecha</dt><dd>{fechaTexto(taller)}</dd></div>
+      {d.horario && <div><dt class="etiqueta">Horario</dt><dd>{d.horario}</dd></div>}
+      <div><dt class="etiqueta">Lugar</dt><dd>{d.lugar}</dd></div>
+      {d.plazas && <div><dt class="etiqueta">Grupo</dt><dd>{d.plazas} personas como máximo</dd></div>}
+      {d.precio && futuro && <div><dt class="etiqueta">Precio</dt><dd>{d.precio} € por persona</dd></div>}
     </dl>
 
     {futuro && (
-      <section class={`reserva ${d.estado}`} aria-labelledby="titulo-reserva">
-        <h2 id="titulo-reserva" class="visually-hidden">Reserva</h2>
-        {d.estado === 'abierto' && d.enlacePago && (
+      <section class="reserva baldosa" aria-labelledby="titulo-reserva">
+        <h2 id="titulo-reserva" class="etiqueta">Reserva</h2>
+        {reservable && (
           <>
-            <p>Quedan plazas. El pago se hace con tarjeta o Bizum en una página segura de Stripe.</p>
-            <a class="boton" href={d.enlacePago}>Reservar plaza</a>
+            <p class="frase">Quedan plazas. Pagas con tarjeta o Bizum en una página segura de Stripe.</p>
+            <a class="boton cian" href={d.enlacePago}>Reservar plaza</a>
             <p class="nota">Al reservar aceptas las <a href="/condiciones/">condiciones de reserva y cancelación</a>.</p>
           </>
         )}
         {d.estado === 'completo' && (
           <>
-            <p class="grande">Taller completo</p>
-            <p>Si se libera una plaza, avisaré por orden a quien esté en la lista de espera. El formulario estará aquí muy pronto; mientras, escríbeme a <a href={`mailto:${SITIO.email}?subject=${encodeURIComponent('Lista de espera: ' + d.titulo)}`}>{SITIO.email}</a>.</p>
+            <p class="frase">Taller completo.</p>
+            <p class="nota">Si se libera una plaza aviso por orden a la lista de espera. El formulario llegará muy pronto; mientras, escríbeme a <a href={`mailto:${SITIO.email}?subject=${encodeURIComponent('Lista de espera: ' + d.titulo)}`}>{SITIO.email}</a>.</p>
           </>
         )}
         {(d.estado === 'proximamente' || (d.estado === 'abierto' && !d.enlacePago)) && (
           <>
-            <p class="grande">Reservas muy pronto</p>
-            <p>Anunciaré la apertura en <a href={SITIO.instagram}>{SITIO.instagramUsuario}</a>.</p>
+            <p class="frase">Reservas muy pronto.</p>
+            <p class="nota">Anunciaré la apertura en <a href={SITIO.instagram}>{SITIO.instagramUsuario}</a>.</p>
           </>
         )}
       </section>
     )}
 
-    {d.portada && <Image src={d.portada.src} alt={d.portada.alt} widths={[720, 1120, 1600]} sizes="(max-width: 1120px) 100vw, 1072px" class="portada" width={1600} />}
-
-    <div class="texto"><Content /></div>
+    <div class="contenido baldosa"><Content /></div>
 
     {d.hoja && (
-      <section class="hoja" aria-labelledby="hoja">
-        <h2 id="hoja">Hoja de mano</h2>
-        <p>Todo lo que vimos en el taller, para repetirlo en casa.</p>
+      <section class="hoja baldosa" aria-labelledby="hoja">
+        <h2 id="hoja" class="etiqueta">Hoja de mano</h2>
+        <p class="frase">Todo lo que vimos en el taller, para repetirlo en casa.</p>
         <p class="botones">
           {d.hoja.pagina && <a class="boton" href={d.hoja.pagina}>Leer la hoja de mano</a>}
           {d.hoja.pdf && <a class="boton borde" href={d.hoja.pdf}>Descargar en PDF</a>}
@@ -87,39 +102,41 @@ const og = d.portada ? await getImage({ src: d.portada.src, width: 1200, format:
     )}
 
     {galeria.length > 0 && (
-      <section aria-labelledby="fotos">
-        <h2 id="fotos">Fotos</h2>
+      <section class="fotos" aria-labelledby="fotos">
+        <h2 id="fotos">Fotos del taller</h2>
         <Galeria client:visible fotos={galeria} titulo={d.titulo} />
       </section>
     )}
 
     {colaborador && (
-      <p class="colaborador">En colaboración con{' '}
+      <p class="colaborador etiqueta">En colaboración con{' '}
         {colaborador.data.web || colaborador.data.instagram
           ? <a href={colaborador.data.web ?? colaborador.data.instagram}>{colaborador.data.nombre}</a>
-          : colaborador.data.nombre}.
+          : colaborador.data.nombre}
       </p>
     )}
   </article>
 </Base>
 
 <style>
-  .ficha { padding-top: 40px; }
-  .migas { font-family: var(--head); font-size: 15px; margin-bottom: 16px; }
-  .datos { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 0 0 32px; font-family: var(--head); }
-  .datos div { border-left: 3px solid var(--accent); padding-left: 12px; }
-  dt { font-size: 14px; color: var(--muted); }
-  dd { margin: 0; font-size: 18px; font-weight: 600; }
-  .ficha :global(.portada) { width: 100%; max-height: 560px; object-fit: cover; margin-bottom: 40px; }
-  .texto { max-width: 68ch; }
-  section { margin-top: 56px; }
-  .hoja { background: var(--sunken); padding: 28px 32px; }
-  .botones { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
-  .reserva { margin: 0 0 40px; padding: 24px 28px; background: var(--ogi-maroon); color: var(--ogi-white); }
-  .reserva a:not(.boton) { color: var(--ogi-white); }
-  .reserva .boton { background: var(--ogi-cyan); color: var(--ogi-black); }
-  .reserva .boton:hover { background: var(--ogi-white); }
-  .reserva .grande { font-family: var(--head); font-weight: 800; font-size: 28px; margin-bottom: 8px; }
-  .reserva .nota { font-size: 15px; margin: 12px 0 0; }
-  .colaborador { margin-top: 48px; font-family: var(--head); color: var(--muted); }
+  .titulo { font-size: clamp(44px, 5.4vw, 84px); text-wrap: balance; }
+  .etiqueta a { text-decoration: underline; }
+  .sin-foto { height: 100%; display: grid; place-items: center; align-content: center; gap: 20px; background: var(--cian-claro); color: var(--granate); }
+  .sin-foto :global(svg) { width: 32%; height: auto; }
+  .datos { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--hueco); }
+  .datos div { background: var(--harina); border-radius: var(--radio); padding: 22px 24px; }
+  .datos dd { margin: 10px 0 0; font: 400 26px/1.15 var(--serif); }
+  .reserva { background: var(--granate); color: var(--blanco); padding: clamp(32px, 5vw, 64px); display: grid; justify-items: center; text-align: center; gap: 24px; }
+  .reserva a:not(.boton) { color: inherit; }
+  .reserva .nota { margin: 0; font-size: 16px; }
+  .contenido { background: var(--blanco); padding: clamp(40px, 6vw, 88px) 0; }
+  .contenido :global(> *) { max-width: 40rem; margin-left: auto; margin-right: auto; }
+  .contenido :global(p) { font-size: 20px; line-height: 1.6; }
+  .contenido :global(h2), .contenido :global(h3) { font-size: 36px; margin: 40px auto 12px; }
+  .contenido :global(ul) { padding-left: 1.2em; }
+  .hoja { background: var(--cian-claro); padding: clamp(32px, 5vw, 64px); display: grid; justify-items: center; text-align: center; gap: 24px; }
+  .botones { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 0; }
+  .fotos { padding-top: 64px; }
+  .fotos h2 { font-size: clamp(40px, 5vw, 72px); padding: 0 8px 24px; }
+  .colaborador { padding: 40px 8px 0; }
 </style>

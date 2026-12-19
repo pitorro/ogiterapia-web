@@ -4,16 +4,21 @@ interface Props { titulo: string; descripcion: string; noindex?: boolean }
 const { titulo, descripcion, noindex } = Astro.props;
 ---
 <Base titulo={titulo} descripcion={descripcion} noindex={noindex}>
-  <article class="wrap texto">
+  <article class="texto">
     <h1>{titulo}</h1>
     <slot />
   </article>
 </Base>
 
 <style>
-  .texto { padding-top: 56px; max-width: 760px; }
-  .texto :global(h2) { margin-top: 48px; }
-  .texto :global(.entradilla) { font-size: 21px; line-height: 33px; }
-  .texto :global(.pendiente) { background: var(--ogi-cyan); color: var(--ogi-black); padding: 0 4px; font-family: var(--head); font-weight: 600; }
-  .texto :global(.borrador) { border-left: 6px solid var(--ogi-cyan); padding: 4px 0 4px 20px; font-family: var(--head); font-size: 16px; }
+  .texto { margin: 0 var(--hueco); background: var(--harina); border-radius: var(--radio); padding: clamp(40px, 7vw, 104px) clamp(20px, 5vw, 64px); }
+  .texto :global(> *) { max-width: 40rem; margin-left: auto; margin-right: auto; }
+  h1 { font-size: clamp(48px, 7vw, 104px); margin-bottom: 40px; max-width: none !important; text-align: center; }
+  .texto :global(h2) { font-size: 36px; margin-top: 56px; margin-bottom: 12px; }
+  .texto :global(p), .texto :global(li) { font-size: 19px; }
+  .texto :global(.entradilla) { font: 400 clamp(26px, 2.6vw, 34px)/1.25 var(--serif); }
+  .texto :global(figure) { margin: 40px auto; }
+  .texto :global(figure img) { border-radius: var(--radio); }
+  .texto :global(.pendiente) { background: var(--cian); color: var(--negro); padding: 0 4px; border-radius: 3px; }
+  .texto :global(.borrador) { font: 400 13px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; border: 1px solid currentColor; border-radius: var(--radio); padding: 10px 14px; width: fit-content; }
 </style>

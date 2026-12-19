@@ -1,0 +1,26 @@
+---
+interface Props { preguntas: { p: string; r: string }[] }
+const { preguntas } = Astro.props;
+---
+<div class="preguntas">
+  {preguntas.map(({ p, r }) => (
+    <details>
+      <summary><span>{p}</span><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></summary>
+      <div class="respuesta" set:html={r} />
+    </details>
+  ))}
+</div>
+
+<style>
+  .preguntas { display: grid; gap: var(--hueco); }
+  details { background: var(--harina); border-radius: var(--radio); interpolate-size: allow-keywords; }
+  details::details-content { height: 0; overflow: clip; transition: height .35s ease, content-visibility .35s allow-discrete; }
+  details[open]::details-content { height: auto; }
+  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 30px clamp(20px, 3vw, 40px); font: 400 clamp(26px, 2.6vw, 40px)/1.1 var(--serif); }
+  summary::-webkit-details-marker { display: none; }
+  summary svg { flex: none; transition: rotate .3s; }
+  details[open] summary svg { rotate: 180deg; }
+  summary:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+  .respuesta { padding: 0 clamp(20px, 3vw, 40px) 32px; max-width: 68ch; }
+  .respuesta :global(p:last-child) { margin: 0; }
+</style>
