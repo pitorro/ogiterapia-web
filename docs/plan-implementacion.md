@@ -35,7 +35,9 @@ Nada de esto bloquea las fases 1 a 3; sí bloquea la 4 y la 6.
 
 **Comprobación**: `npm run build` sin errores; la web vacía se ve en el navegador local.
 
-## 2. Contenido y migración
+## 2. Contenido y migración ✅ (19/12/2026)
+
+Hecho: 10 fichas (9 de la web antigua, con dos parejas anuncio + crónica unidas, y la de diciembre de 2026), 6 hojas en PDF, la hoja de diciembre en HTML en `/talleres/pan-en-casa-con-masa-madre-diciembre-2026/hoja/`, colaboradores Basquery y Amasarte Labea, y páginas básicas de listado y ficha. Pendiente: fotos del taller de diciembre (Instagram) y el logo de Basquery.
 
 - **Colección `talleres`** con esquema validado (Zod): `titulo`, `fechas`, `horario`, `lugar`, `colaborador`, `precio`, `plazas`, `estado` (`abierto` | `completo` | `pasado`), `enlace_pago`, `portada`, `fotos`, `hoja` (página o PDF), `resumen`.
 - **Migrar las 14 entradas** de `migracion/wordpress/`:

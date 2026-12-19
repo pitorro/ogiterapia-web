@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import TarjetaTaller from '../../components/TarjetaTaller.astro';
+import { todosLosTalleres, esFuturo, temporada } from '../../lib/talleres';
+
+const talleres = await todosLosTalleres();
+const proximos = talleres.filter(esFuturo).reverse();
+const pasados = talleres.filter((t) => !esFuturo(t));
+const porTemporada = Map.groupBy(pasados, temporada);
+---
+<Base titulo="Talleres" descripcion="Talleres de pan con masa madre: próximas fechas y talleres anteriores con fotos y hojas de mano.">
+  <div class="wrap">
+    <h1>Talleres</h1>
+    {proximos.length > 0 && (
+      <section aria-labelledby="proximos">
+        <h2 id="proximos">Próximos</h2>
+        <div class="rejilla">{proximos.map((t) => <TarjetaTaller taller={t} />)}</div>
+      </section>
+    )}
+    <section aria-labelledby="anteriores">
+      <h2 id="anteriores">Talleres anteriores</h2>
+      {[...porTemporada].map(([temp, lista]) => (
+        <>
+          <h3 class="temporada">Temporada {temp}</h3>
+          <div class="rejilla">{lista.map((t) => <TarjetaTaller taller={t} />)}</div>
+        </>
+      ))}
+    </section>
+  </div>
+</Base>
+
+<style>
+  .wrap { padding-top: 56px; }
+  section { margin-top: 48px; }
+  .temporada { font-size: 17px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-top: 3px solid var(--ink); padding-top: 12px; margin: 40px 0 20px; }
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 32px 24px; }
+</style>
