@@ -1,0 +1,21 @@
+---
+import { SITIO } from '../consts';
+const anio = new Date().getFullYear();
+---
+<footer class="pie">
+  <div class="wrap">
+    <p>ogiterapia · Talleres de pan y masa madre · {anio}</p>
+    <p>
+      <a href={SITIO.instagram} rel="me">{SITIO.instagramUsuario}</a>{' · '}
+      <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .pie { margin-top: auto; background: var(--sunken); color: var(--muted); border-top: 1px solid var(--rule); font-family: var(--head); font-size: 14px; line-height: 20px; }
+  .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding-top: 20px; padding-bottom: 20px; }
+  p { margin: 0; max-width: none; }
+  a { color: var(--ink); font-weight: 600; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>

@@ -25,7 +25,7 @@ Nada de esto bloquea las fases 1 a 3; sí bloquea la 4 y la 6.
 3. **Facturación**: autónomo o empresa, nombre fiscal, NIF y dirección, para Stripe y para el aviso legal.
 4. **Fotos**: elegir las publicaciones de @ogiterapia para la portada y para el taller de diciembre de 2026, y pasar los enlaces o las fotos originales.
 
-## 1. Esqueleto del proyecto
+## 1. Esqueleto del proyecto ✅ (19/12/2026)
 
 - Crear el proyecto Astro con la integración de React, `sharp` para imágenes y `@astrojs/sitemap`.
 - Estilos: variables de color y tipografía de la hoja de mano actual (granate `#4a1815`, cian `#56c7d7`, grafito `#393536`, papel `#e9e9e9`; Bricolage Grotesque y Literata), con modo oscuro. Fuentes alojadas en la propia web en lugar de Google Fonts (menos peticiones a terceros y sin datos personales a Google).

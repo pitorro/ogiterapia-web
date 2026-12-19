@@ -1,0 +1,37 @@
+---
+import Logo from '../assets/logo-ogiterapia.svg';
+import { MENU, SITIO } from '../consts';
+
+const actual = Astro.url.pathname;
+---
+<header class="cabecera">
+  <div class="wrap">
+    <a class="marca" href="/" aria-label="ogiterapia, inicio">
+      <Logo aria-hidden="true" />
+    </a>
+    <nav aria-label="Principal">
+      <ul>
+        {MENU.map(({ href, texto }) => (
+          <li>
+            <a href={href} aria-current={actual.startsWith(href) ? 'page' : undefined}>{texto}</a>
+          </li>
+        ))}
+        <li><a href={SITIO.instagram} rel="me">Instagram</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .cabecera { border-bottom: 1px solid var(--rule); background: var(--surface); }
+  .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 92px; }
+  .marca { display: block; color: var(--ink); }
+  .marca :global(svg) { height: 72px; width: auto; display: block; }
+  ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0; padding: 0; font-family: var(--head); font-weight: 600; font-size: 16px; }
+  nav a { text-decoration: none; padding: 8px 0; display: inline-block; }
+  nav a:hover, nav a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
+  @media (max-width: 560px) {
+    .wrap { flex-direction: column; align-items: flex-start; padding-top: 12px; padding-bottom: 8px; }
+    .marca :global(svg) { height: 60px; }
+  }
+</style>
