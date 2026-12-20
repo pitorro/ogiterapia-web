@@ -23,8 +23,6 @@ fotos:
     alt: "Una hogaza de pan rústico sujeta en la mano"
   - src: ./img/IMG_1550-1.jpg
     alt: "Tarro de masa madre activa, llena de burbujas"
-hoja:
-  pdf: /talleres/taller-pan-rustico-basquery/hoja-de-mano.pdf
 redirigeDesde:
   - /talleres/5-de-mayo-taller-en-basquery-pan-en-casa-con-masa-madre-rustico-basquery/
 ---

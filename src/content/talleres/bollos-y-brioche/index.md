@@ -27,8 +27,6 @@ fotos:
     alt: "Rejilla llena de bollos dorados recién salidos del horno"
   - src: ./img/e381aa75-e363-4d20-bda9-e276c6121f45.jpeg
     alt: "Pintando con huevo una bandeja de bollos de chocolate"
-hoja:
-  pdf: /talleres/bollos-y-brioche/hoja-de-mano.pdf
 ---
 
 Para terminar la temporada de talleres repetimos el de bollos y brioche. Bollos de mantequilla y con chocolate, y una masa de brioche que nos llevamos para terminar en casa.

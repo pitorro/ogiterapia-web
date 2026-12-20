@@ -24,7 +24,6 @@ fotos:
   - src: ./img/horno.jpg
     alt: "Las hogazas dentro del horno de suela del obrador"
 hoja:
-  pdf: /talleres/pan-en-casa-con-masa-madre-diciembre-2026/hoja-de-mano.pdf
   pagina: /talleres/pan-en-casa-con-masa-madre-diciembre-2026/hoja/
 ---
 

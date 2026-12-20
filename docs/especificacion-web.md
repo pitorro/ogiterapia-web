@@ -31,9 +31,9 @@ Sustituir la web actual por una web visual en **ogiterapia.com** que:
 
 ```
 /                           Portada
-/talleres/                  Próximos talleres + archivo de talleres pasados
+/talleres/                  Próximos talleres (sin archivo de pasados)
 /talleres/<taller>/         Ficha de un taller (próximo o pasado)
-/talleres/<taller>/hoja/    Hoja de mano del taller (+ PDF)
+/talleres/<taller>/hoja/    Hoja de mano del taller (solo lectura, sin PDF)
 /sobre/                     Sobre ogiterapia y Edu
 /colaboradores/             Obradores y espacios (puede ir como bloque en la portada) ❓
 /reserva/ok/                Confirmación tras el pago
@@ -50,7 +50,7 @@ Sustituir la web actual por una web visual en **ogiterapia.com** que:
 1. **Cabecera**: logo de ogiterapia, menú (Talleres, Sobre, Contacto), Instagram y email.
 2. **Presentación**: una o dos frases sobre qué es ogiterapia y una foto grande.
 3. **Próximo taller**: título, fecha, lugar, precio, plazas libres y botón **Reservar**. Si no hay ninguno programado: «Próximamente» y un enlace a Instagram o al email para enterarse.
-4. **Últimos talleres**: rejilla de 3 a 6 talleres pasados, con foto, título y fecha; cada uno lleva a su ficha.
+4. ~~Últimos talleres~~: **descartado (20/12/2026)**. Un listado de talleres de años atrás da sensación de abandono. Las fichas pasadas siguen existiendo para las redirecciones de WordPress, pero no se enlazan, llevan `noindex` y no van en el sitemap.
 5. **Galería**: mosaico de fotos sacadas de @ogiterapia.
 6. **Colaboradores**: logos (por ejemplo, Amasarte Labea).
 7. **Pie**: @ogiterapia, edu@ogiterapia.com, enlaces legales.
@@ -66,7 +66,7 @@ Sustituir la web actual por una web visual en **ogiterapia.com** que:
 
 ### 4.3 Hoja de mano
 
-Mismo formato que la actual: legible en el móvil, con índice, imprimible y con PDF descargable. La hoja actual se migra tal cual.
+Mismo formato que la actual: legible en el móvil y con índice. **No se ofrece para descargar (decidido el 20/12/2026):** sin PDF ni enlace de descarga; los PDF antiguos quedan solo en `migracion/`. La hoja actual se migra tal cual.
 
 ### 4.4 Sobre ogiterapia
 

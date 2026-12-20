@@ -43,7 +43,7 @@ Hecho: 10 fichas (9 de la web antigua, con dos parejas anuncio + crónica unidas
 - **Migrar las 14 entradas** de `migracion/wordpress/`:
   - Las 11 entradas de talleres (anuncios y crónicas) pasan a fichas de talleres pasados, **con el mismo slug** que en WordPress, así la dirección `/talleres/<slug>` se conserva. Cuando un anuncio y una crónica son del mismo taller (por ejemplo, el anuncio del 5 de mayo de 2019 y la crónica del pan rústico), se unen en una ficha y la otra dirección redirige a ella.
   - Los 3 calendarios (2020, 2022, 2023) no son talleres: se usan como fuente de fechas y datos y se redirigen a `/talleres/`.
-  - Las 6 hojas de mano en PDF se enlazan desde su taller.
+  - ~~Las 6 hojas de mano en PDF se enlazan desde su taller.~~ Quitado el 20/12/2026: las hojas no se descargan.
 - **Taller de diciembre de 2026** (pan con masa madre, Amasarte Labea): ficha nueva y su hoja de mano migrada desde `pitorro/talleres-ogiterapia` como página HTML con su PDF.
 - **Colaboradores**: Basquery y Amasarte Labea (logos y enlaces), como bloque en la portada.
 - Revisar a mano cada ficha migrada (fechas, textos y fotos).
@@ -57,7 +57,7 @@ Hecho: fichas sin precio en los talleres pasados, con bloque de reserva según e
 Diseño (20/12/2026): tras descartar el primer diseño (el sol del logo a lo grande), se hicieron dos propuestas en ramas aparte: A, «baldosas», con Pimpinella como referencia, y B, «obrador de noche», con Kaleida como referencia. Edu eligió la A: marca «ogiterapia» gigante en Instrument Serif, baldosas de texto en cian, granate y harina junto a carruseles de fotos, preguntas en acordeón y botón flotante «Próximas fechas»; tipografías Instrument Serif, Instrument Sans y DM Mono. La B queda en la rama local `propuesta-b-kaleida` por si se quiere rescatar algo. Revisión de UX (20/12/2026): en la portada, una foto al azar por baldosa que se mantiene durante la visita (en lugar de carruseles); en cada ficha, hasta cuatro fotos en el carrusel y el resto en la galería, sin repetir; el botón flotante aparece al bajar y se esconde cuando se ve el bloque de reserva o de próximas fechas, o el pie; próximas fechas con fecha, lugar, precio, estado y botón de reserva o lista de espera; zonas táctiles de 44 px; fotos del taller de diciembre de 2026. Lighthouse en móvil de la portada: 96, 100, 100, 100. Pendiente de Edu: revisar textos y dar los datos fiscales.
 
 - **Portada**: presentación, próximo taller (o «Próximamente»), últimos talleres, galería y colaboradores.
-- **/talleres/**: próximos arriba y archivo de pasados por temporada.
+- **/talleres/**: solo próximos. (El archivo de pasados se quitó el 20/12/2026; las fichas pasadas llevan `noindex` y salen del sitemap.)
 - **Ficha de taller**: datos, fotos (galería en React, con carga diferida), botón de reserva según el estado, enlace a la hoja.
 - **Hoja de mano**: plantilla que reproduce el formato actual, imprimible.
 - **/sobre/**: texto propuesto por Claude a partir del tono de las entradas antiguas, para que lo revise Edu.
@@ -100,7 +100,7 @@ Diseño (20/12/2026): tras descartar el primer diseño (el sol del logo a lo gra
 1. Edu revisa la web en el subdominio de prueba y da el visto bueno a textos, condiciones y legales.
 2. Stripe en **modo real** y enlaces reales en las fichas.
 3. En el panel de IONOS, apuntar `ogiterapia.com` y `www` a la carpeta de la web nueva y la Action a esa carpeta. **No se tocan los registros de correo.**
-4. `.htaccess` con redirecciones 301: `www` ↔ sin `www` (una sola versión), HTTPS obligatorio, calendarios y otras URL antiguas de WordPress (`/wp-content/uploads/...pdf` a los PDF nuevos, `/feed`, etc.) a su nueva dirección.
+4. `.htaccess` con redirecciones 301: `www` ↔ sin `www` (una sola versión), HTTPS obligatorio, calendarios y otras URL antiguas de WordPress (`/wp-content/uploads/...pdf` a la ficha del taller, `/feed`, etc.) a su nueva dirección.
 5. `talleres.ogiterapia.com`: en el DNS de IONOS deja de apuntar a Netlify y pasa a una carpeta de IONOS con un `.htaccess` que redirige a la hoja migrada.
 6. Enviar el sitemap a Google Search Console (opcional).
 7. Tras unas semanas sin problemas: retirar WordPress del espacio web (la copia de seguridad se guarda) y el sitio de Netlify.

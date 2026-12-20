@@ -23,8 +23,6 @@ fotos:
     alt: "Cuatro chapatas enharinadas sobre una rejilla"
   - src: ./img/IMG-9118-1.jpg
     alt: "Corte de una focaccia con la miga alveolada y sal en escamas"
-hoja:
-  pdf: /talleres/focaccia-y-chapata/hoja-de-mano.pdf
 ---
 
 Taller novedoso esta temporada. Hicimos las focaccias en directo y nos llevamos la masa de chapata, que amasamos en el taller, para terminar en casa.

@@ -43,7 +43,7 @@ const eventoLD = {
 };
 const og = d.portada ? await getImage({ src: d.portada.src, width: 1200, format: 'jpg' }) : undefined;
 ---
-<Base titulo={`${d.titulo} · ${fechaTexto(taller)}`} descripcion={d.resumen} imagen={og?.src} cta={cta}>
+<Base titulo={`${d.titulo} · ${fechaTexto(taller)}`} descripcion={d.resumen} imagen={og?.src} cta={cta} noindex={!futuro}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify({ ...eventoLD, ...(og ? { image: new URL(og.src, Astro.site).href } : {}) })} />
   <article class="baldosas">
     <header class="fila">
@@ -102,14 +102,11 @@ const og = d.portada ? await getImage({ src: d.portada.src, width: 1200, format:
 
     <div class="contenido baldosa"><Content /></div>
 
-    {d.hoja && (
+    {d.hoja?.pagina && (
       <section class="hoja baldosa" aria-labelledby="hoja">
         <h2 id="hoja" class="etiqueta">Hoja de mano</h2>
         <p class="frase">Todo lo que vimos en el taller, para repetirlo en casa.</p>
-        <p class="botones">
-          {d.hoja.pagina && <a class="boton" href={d.hoja.pagina}>Leer la hoja de mano</a>}
-          {d.hoja.pdf && <a class="boton borde" href={d.hoja.pdf}>Descargar en PDF</a>}
-        </p>
+        <a class="boton" href={d.hoja.pagina}>Leer la hoja de mano</a>
       </section>
     )}
 
@@ -149,7 +146,6 @@ const og = d.portada ? await getImage({ src: d.portada.src, width: 1200, format:
   .contenido :global(h2), .contenido :global(h3) { font-size: 36px; margin: 40px auto 12px; }
   .contenido :global(ul) { padding-left: 1.2em; }
   .hoja { background: var(--cian-claro); padding: clamp(32px, 5vw, 64px); display: grid; justify-items: center; text-align: center; gap: 24px; }
-  .botones { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 0; }
   .fotos { padding-top: 64px; }
   .fotos h2 { font-size: clamp(40px, 5vw, 72px); padding: 0 8px 24px; }
   .colaborador { padding: 40px 8px 0; }

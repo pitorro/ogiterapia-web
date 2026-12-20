@@ -10,8 +10,6 @@ plazas: 12
 portada:
   src: ./img/IMG-5124.jpg
   alt: "Roscón de Reyes con azúcar y almendra en su caja de papel"
-hoja:
-  pdf: /talleres/taller-roscon-de-reyes-19-diciembre/hoja-de-mano.pdf
 ---
 
 Hicimos nuestro roscón de Reyes de principio a fin y lo horneamos en el obrador de Basquery, con David Martín y todo su equipo. Vimos cómo repetir esta fórmula en Navidad de forma sencilla: un buen momento para iniciarse (o continuar) con masas de pan dulces o abriochadas.

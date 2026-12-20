@@ -24,8 +24,8 @@ const talleres = defineCollection({
       fotos: z.array(z.object({ src: image(), alt: z.string() })).default([]),
       hoja: z
         .object({
-          pdf: z.string().optional(), // ruta pública, p. ej. /talleres/<slug>/hoja-de-mano.pdf
-          pagina: z.string().optional(), // ruta pública de la hoja en HTML
+          // Ruta pública de la hoja en HTML. Las hojas no se ofrecen para descargar (sin PDF).
+          pagina: z.string().optional(),
         })
         .optional(),
       // Direcciones antiguas de WordPress que deben redirigir a esta ficha

@@ -23,8 +23,6 @@ fotos:
     alt: "Pan de semillas sobre una tabla de madera"
   - src: ./img/IMG-8368.jpg
     alt: "Detalle de la corteza del pan de semillas"
-hoja:
-  pdf: /talleres/pan-de-semillas-y-pan-de-maiz/hoja-de-mano.pdf
 ---
 
 Segundo taller de la temporada, día lluvioso y el obrador de Basquery «para nosotros». Hicimos un pan de semillas de principio a fin, y los asistentes al curso se llevaron una masa de pan de maíz para terminar en casa.

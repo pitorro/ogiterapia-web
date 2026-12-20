@@ -3,7 +3,6 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import FotoAleatoria from '../components/FotoAleatoria.astro';
 import ElegirFotos from '../components/ElegirFotos.astro';
-import TarjetaTaller from '../components/TarjetaTaller.astro';
 import Preguntas from '../components/Preguntas.astro';
 import { fotosParaCarrusel } from '../lib/imagenes';
 import { todosLosTalleres, esFuturo, fechaTexto, estadoReserva, accionReserva, lugarYPrecio } from '../lib/talleres';
@@ -65,7 +64,6 @@ const llevas = await fotosParaCarrusel([
 
 const talleres = await todosLosTalleres();
 const proximo = talleres.filter(esFuturo).at(-1);
-const anteriores = talleres.filter((t) => !esFuturo(t)).slice(0, 6);
 const colaboradores = await getCollection('colaboradores');
 const accion = proximo ? accionReserva(proximo) : undefined;
 // Con un taller abierto, el botón flotante lleva directamente a su reserva.
@@ -149,14 +147,6 @@ const preguntas = [
   </div>
   <ElegirFotos />
 
-  <section class="seccion" aria-labelledby="titulo-anteriores">
-    <div class="cabeza">
-      <h2 id="titulo-anteriores">Talleres anteriores</h2>
-      <a class="boton borde" href="/talleres/">Ver todos los talleres</a>
-    </div>
-    <div class="tarjetas">{anteriores.map((t) => <TarjetaTaller taller={t} />)}</div>
-  </section>
-
   <section class="seccion faq" aria-labelledby="titulo-preguntas">
     <div class="cabeza"><h2 id="titulo-preguntas">Preguntas</h2></div>
     <Preguntas preguntas={preguntas} />
@@ -181,9 +171,6 @@ const preguntas = [
   .seccion { padding: 96px var(--hueco) 0; }
   .cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; padding: 0 8px 24px; }
   .cabeza h2 { font-size: clamp(44px, 6vw, 88px); }
-  .tarjetas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px var(--hueco); }
-  @media (max-width: 900px) { .tarjetas { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 560px) { .tarjetas { grid-template-columns: 1fr; } }
   .granate a:not(.boton) { color: inherit; text-decoration-thickness: 1px; }
   .granate .frase a { text-decoration: none; }
   .taller { display: grid; gap: 14px; justify-items: center; }

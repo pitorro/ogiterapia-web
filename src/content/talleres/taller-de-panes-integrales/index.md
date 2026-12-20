@@ -15,8 +15,6 @@ fotos:
     alt: "La mesa del obrador preparada para el taller, con boles y harinas"
   - src: ./img/IMG_1726.jpg
     alt: "Panes integrales de espelta recién horneados sobre una rejilla"
-hoja:
-  pdf: /talleres/taller-de-panes-integrales/hoja-de-mano.pdf
 redirigeDesde:
   - /talleres/taller-panes-integrales-centeno-y-espelta-100/
 ---
