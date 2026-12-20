@@ -68,9 +68,9 @@ const accion = proximo ? accionReserva(proximo) : undefined;
 const cta = proximo && proximo.data.estado === 'abierto' && proximo.data.enlacePago ? accion : undefined;
 
 const preguntas = [
-  { p: '¿Hace falta experiencia?', r: '<p>No. Los talleres están pensados para empezar desde cero, y quien ya hace pan en casa siempre se lleva algún truco nuevo.</p>' },
-  { p: '¿Cuánto dura y cuántas personas somos?', r: '<p>Depende del taller: los hay de una mañana y de dos días, y cada uno indica su horario. Somos siete personas como máximo, para que todo el mundo pueda amasar, formar y preguntar.</p>' },
-  { p: '¿Qué me llevo a casa?', r: '<p>El pan que hayas hecho, un poco de masa madre para seguir en casa y la hoja de mano con las recetas, los tiempos y las temperaturas.</p>' },
+  { p: '¿Hace falta experiencia?', r: '<p>No. Los talleres están pensados para empezar desde cero, y quien ya hace pan en casa siempre se lleva algo nuevo.</p>' },
+  { p: '¿Cuánto dura y cuántas personas somos?', r: '<p>Depende del taller: los hay de una mañana y de dos días, y cada uno indica su horario. Los grupos son reducidos, para dar una atención personalizada.</p>' },
+  { p: '¿Qué me llevo a casa?', r: '<p>El pan hecho con tus manos, masa madre para cuidarla y alimentarla y todas las respuestas a tus preguntas para repetir en casa.</p>' },
   { p: '¿Cómo reservo una plaza?', r: '<p>Desde la página de cada taller, con tarjeta o Bizum. La plaza queda reservada en cuanto se completa el pago.</p>' },
   { p: '¿Y si el taller está completo?', r: '<p>Puedes apuntarte a la lista de espera. Si se libera una plaza, aviso por orden de inscripción.</p>' },
   { p: '¿Puedo cancelar?', r: '<p>Sí. Hasta siete días antes te devuelvo el importe; después puedes ceder tu plaza. Lo tienes todo en las <a href="/condiciones/">condiciones de reserva</a>.</p>' },
