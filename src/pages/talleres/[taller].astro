@@ -43,7 +43,7 @@ const eventoLD = {
 };
 const og = d.portada ? await getImage({ src: d.portada.src, width: 1200, format: 'jpg' }) : undefined;
 ---
-<Base titulo={`${d.titulo} · ${fechaTexto(taller)}`} descripcion={d.resumen} imagen={og?.src} cta={cta} noindex={!futuro}>
+<Base titulo={`${d.titulo} · ${fechaTexto(taller)}`} descripcion={d.resumen} imagen={og?.src} cta={cta}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify({ ...eventoLD, ...(og ? { image: new URL(og.src, Astro.site).href } : {}) })} />
   <article class="baldosas">
     <header class="fila">
@@ -71,7 +71,7 @@ const og = d.portada ? await getImage({ src: d.portada.src, width: 1200, format:
       <div><dt class="etiqueta">Fecha</dt><dd>{fechaTexto(taller)}</dd></div>
       {d.horario && <div><dt class="etiqueta">Horario</dt><dd>{d.horario}</dd></div>}
       <div><dt class="etiqueta">Lugar</dt><dd>{d.lugar}</dd></div>
-      {d.plazas && <div><dt class="etiqueta">Grupo</dt><dd>{d.plazas} personas como máximo</dd></div>}
+      {d.plazas && <div><dt class="etiqueta">Grupo</dt><dd>{d.plazas} personas</dd></div>}
       {d.precio && futuro && <div><dt class="etiqueta">Precio</dt><dd>{d.precio} € por persona</dd></div>}
     </dl>
 

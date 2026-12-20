@@ -1,17 +1,20 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { todosLosTalleres, esFuturo, fechaTexto, estadoReserva, accionReserva, lugarYPrecio } from '../../lib/talleres';
+import TarjetaTaller from '../../components/TarjetaTaller.astro';
+import { todosLosTalleres, esFuturo, temporada, fechaTexto, estadoReserva, accionReserva, lugarYPrecio } from '../../lib/talleres';
 import { SITIO } from '../../consts';
 
 const talleres = await todosLosTalleres();
 const proximos = talleres.filter(esFuturo).reverse();
+const pasados = talleres.filter((t) => !esFuturo(t));
+const porTemporada = Map.groupBy(pasados, temporada);
 ---
-<Base titulo="Talleres" descripcion="Talleres de pan con masa madre en Algorta (Getxo), junto a Bilbao: próximas fechas, precio y reserva.">
+<Base titulo="Talleres" descripcion="Talleres de pan con masa madre en Algorta (Getxo), junto a Bilbao: próximas fechas, reserva y talleres anteriores con fotos.">
   <div class="baldosas">
     <section class="fila" id="proximos" aria-labelledby="titulo-proximos">
       <div class="baldosa texto">
         <h1 class="etiqueta">Talleres</h1>
-        <p class="frase">Talleres 100&nbsp;% prácticos de pan con masa madre, en grupos reducidos. Aquí tienes las próximas fechas.</p>
+        <p class="frase">Talleres 100&nbsp;% prácticos de pan con masa madre, en grupos reducidos. Aquí tienes las próximas fechas y los talleres anteriores.</p>
         <p class="etiqueta">Algorta, Getxo</p>
       </div>
       <div class="baldosa texto granate lista" data-sin-flotante>
@@ -43,6 +46,15 @@ const proximos = talleres.filter(esFuturo).reverse();
     </section>
   </div>
 
+  <section class="anteriores" aria-labelledby="titulo-anteriores">
+    <h2 id="titulo-anteriores" class="grande">Talleres anteriores</h2>
+    {[...porTemporada].map(([temp, lista]) => (
+      <>
+        <h3 class="etiqueta temporada">Temporada {temp}</h3>
+        <div class="tarjetas">{lista.map((t) => <TarjetaTaller taller={t} nivel="h3" />)}</div>
+      </>
+    ))}
+  </section>
 </Base>
 
 <style>
@@ -56,4 +68,10 @@ const proximos = talleres.filter(esFuturo).reverse();
   .nombre a:hover { text-decoration: underline; text-underline-offset: 6px; }
   .detalle { margin: 0 0 6px; max-width: 34ch; }
   .instagram { color: inherit; padding: 13px 4px; }
+  .anteriores { padding: 96px var(--hueco) 0; }
+  .grande { font-size: clamp(44px, 6vw, 88px); padding: 0 8px; }
+  .temporada { padding: 48px 8px 20px; border-bottom: 1px solid var(--granate); margin: 0 0 24px; }
+  .tarjetas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px var(--hueco); }
+  @media (max-width: 900px) { .tarjetas { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .tarjetas { grid-template-columns: 1fr; } }
 </style>

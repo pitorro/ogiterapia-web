@@ -31,7 +31,7 @@ Sustituir la web actual por una web visual en **ogiterapia.com** que:
 
 ```
 /                           Portada
-/talleres/                  Próximos talleres (sin archivo de pasados)
+/talleres/                  Próximos talleres + talleres anteriores por temporada
 /talleres/<taller>/         Ficha de un taller (próximo o pasado)
 /talleres/<taller>/hoja/    Hoja de mano del taller (solo lectura, sin PDF)
 /sobre/                     Sobre ogiterapia y Edu
@@ -50,7 +50,7 @@ Sustituir la web actual por una web visual en **ogiterapia.com** que:
 1. **Cabecera**: logo de ogiterapia, menú (Talleres, Sobre, Contacto), Instagram y email.
 2. **Presentación**: una o dos frases sobre qué es ogiterapia y una foto grande.
 3. **Próximo taller**: título, fecha, lugar, precio, plazas libres y botón **Reservar**. Si no hay ninguno programado: «Próximamente» y un enlace a Instagram o al email para enterarse.
-4. ~~Últimos talleres~~: **descartado (20/12/2026)**. Un listado de talleres de años atrás da sensación de abandono. Las fichas pasadas siguen existiendo para las redirecciones de WordPress, pero no se enlazan, llevan `noindex` y no van en el sitemap.
+4. **Talleres anteriores**: rejilla con los 6 últimos (se quitó y se recuperó el 20/12/2026). Sin precio y sin «como máximo» en el número de personas. Las fichas pasadas vuelven a ser indexables y a estar en el sitemap.
 5. **Galería**: mosaico de fotos sacadas de @ogiterapia.
 6. **Colaboradores**: logos (por ejemplo, Amasarte Labea).
 7. **Pie**: @ogiterapia, edu@ogiterapia.com, enlaces legales.
