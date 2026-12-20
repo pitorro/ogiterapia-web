@@ -88,6 +88,8 @@ Diseño (20/12/2026): tras descartar el primer diseño (el sol del logo a lo gra
 
 ## 5. Publicación en IONOS
 
+Preparado (20/12/2026): `.github/workflows/pruebas.yml` sube cada push de la rama de trabajo a la carpeta `nueva-web` (variable `SFTP_DIR`) del alojamiento, con `robots.txt` y cabecera `noindex`. Se niega a subir a la raíz o a una carpeta con WordPress. Falta que Edu cree el subdominio nueva.ogiterapia.com y los secretos SFTP_HOST, SFTP_USER y SFTP_PASSWORD.
+
 - **Copia de seguridad** antes de tocar nada: todo el espacio web actual (WordPress) por SFTP, la base de datos (exportación desde el panel de IONOS) y una captura de la zona DNS.
 - **Carpeta de pruebas**: la Action publica primero en una carpeta nueva del espacio web enlazada a un subdominio de prueba (por ejemplo `nueva.ogiterapia.com`), sin tocar WordPress.
 - **GitHub Action de publicación** al subir a `main`: instala, compila y sube con `lftp mirror` por SFTP solo lo que cambia. Usuario, contraseña o clave y carpeta destino en secretos de GitHub.
