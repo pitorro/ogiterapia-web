@@ -52,7 +52,9 @@ Hecho: 10 fichas (9 de la web antigua, con dos parejas anuncio + crónica unidas
 
 ## 3. Páginas y diseño ✅ (19/12/2026)
 
-Hecho: portada con el sol del logo a lo grande y el recorrido «Una mañana de taller»; fichas sin precio en los talleres pasados, con bloque de reserva según el estado, visor de fotos en React y datos `Event`; /sobre/, /condiciones/, /aviso-legal/ y /privacidad/ como borradores (los datos fiscales salen marcados como pendientes); favicon y `robots.txt`. Lighthouse en móvil de la portada: rendimiento 99, accesibilidad 100, buenas prácticas 96, SEO 100. Pendiente de Edu: revisar textos y dar los datos fiscales.
+Hecho: fichas sin precio en los talleres pasados, con bloque de reserva según el estado, visor de fotos en React y datos `Event`; /sobre/, /condiciones/, /aviso-legal/ y /privacidad/ como borradores (los datos fiscales salen marcados como pendientes); favicon y `robots.txt`.
+
+Diseño (20/12/2026): tras descartar el primer diseño (el sol del logo a lo grande), se hicieron dos propuestas en ramas aparte: A, «baldosas», con Pimpinella como referencia, y B, «obrador de noche», con Kaleida como referencia. Edu eligió la A: marca «ogiterapia» gigante en Instrument Serif, baldosas de texto en cian, granate y harina junto a carruseles de fotos, preguntas en acordeón y botón flotante «Próximas fechas»; tipografías Instrument Serif, Instrument Sans y DM Mono. La B queda en la rama local `propuesta-b-kaleida` por si se quiere rescatar algo. Pendiente de Edu: revisar textos y dar los datos fiscales.
 
 - **Portada**: presentación, próximo taller (o «Próximamente»), últimos talleres, galería y colaboradores.
 - **/talleres/**: próximos arriba y archivo de pasados por temporada.

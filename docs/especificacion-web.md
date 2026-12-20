@@ -114,7 +114,7 @@ La web no depende de Instagram para funcionar.
 ## 7. Diseño visual
 
 - **Muy visual**: fotos grandes y protagonistas, poco texto en portada.
-- Se parte de la identidad actual (sistema de diseño «OGI terapia» y hoja de mano): granate `#4a1815`, cian `#56c7d7`, grafito `#393536`, papel `#e9e9e9`; tipografías Bricolage Grotesque (títulos) y Literata (texto).
+- Se parte de la identidad actual (sistema de diseño «OGI terapia» y hoja de mano): granate `#4a1815`, cian `#56c7d7`, grafito `#393536`, papel `#e9e9e9`; tipografías Bricolage Grotesque (títulos) y Literata (texto). En la web se usan finalmente Instrument Serif, Instrument Sans y DM Mono (propuesta A, elegida el 20/12/2026); la hoja de mano mantiene su formato.
 - Primero el móvil (la mayoría llegará desde Instagram) y que funcione bien en ordenador.
 - Modo oscuro, como la hoja actual.
 - Accesibilidad WCAG 2.1 AA: contraste, texto alternativo en todas las fotos, navegable con teclado.
