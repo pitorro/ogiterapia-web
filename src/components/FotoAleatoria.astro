@@ -1,0 +1,30 @@
+---
+import type { FotoCarrusel } from './Carrusel';
+
+interface Props {
+  fotos: FotoCarrusel[];
+  /** La primera foto de la página: se pide con prioridad y sin carga diferida. */
+  prioridad?: boolean;
+  sizes?: string;
+}
+
+const { fotos, prioridad = false, sizes = '(max-width: 760px) 100vw, 50vw' } = Astro.props;
+const [primera] = fotos;
+---
+<!-- Una foto al azar del grupo. La elige el script de ElegirFotos.astro, que va detrás de las baldosas;
+     sin JavaScript se ve la primera. -->
+<div
+  class="aleatoria"
+  data-fotos={JSON.stringify(fotos.map((f) => [f.src, f.srcset, f.alt]))}
+  data-ancho={primera.ancho}
+  data-alto={primera.alto}
+  data-sizes={sizes}
+  data-prioridad={prioridad ? '' : undefined}
+>
+  <noscript><img src={primera.src} srcset={primera.srcset} sizes={sizes} alt={primera.alt} width={primera.ancho} height={primera.alto} /></noscript>
+</div>
+
+<style>
+  .aleatoria { width: 100%; height: 100%; }
+  .aleatoria :global(img) { width: 100%; height: 100%; object-fit: cover; }
+</style>

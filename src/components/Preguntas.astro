@@ -12,7 +12,7 @@ const { preguntas } = Astro.props;
 </div>
 
 <style>
-  .preguntas { display: grid; gap: var(--hueco); }
+  .preguntas { display: grid; gap: var(--hueco); max-width: 900px; }
   details { background: var(--harina); border-radius: var(--radio); interpolate-size: allow-keywords; }
   details::details-content { height: 0; overflow: clip; transition: height .35s ease, content-visibility .35s allow-discrete; }
   details[open]::details-content { height: auto; }

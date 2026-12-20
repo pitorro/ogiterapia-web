@@ -1,0 +1,29 @@
+<!-- Elige una foto al azar para cada FotoAleatoria que haya antes en la página. La elección se guarda
+     para la sesión: mientras navegas ves las mismas fotos y en la próxima visita cambian.
+     Va en línea y justo detrás de las baldosas para que las fotos se pidan durante la carga, sin esperar a otro archivo. -->
+<script is:inline>
+  (() => {
+    let semilla;
+    try {
+      semilla = Number(sessionStorage.getItem('ogi-fotos'));
+      if (!semilla) sessionStorage.setItem('ogi-fotos', (semilla = 1 + Math.floor(Math.random() * 2147483645)));
+    } catch {
+      semilla = 1 + Math.floor(Math.random() * 2147483645);
+    }
+    const azar = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
+    for (const caja of document.querySelectorAll('.aleatoria[data-fotos]')) {
+      const fotos = JSON.parse(caja.dataset.fotos);
+      const [src, srcset, alt] = fotos[Math.floor(azar() * fotos.length)];
+      const img = new Image(Number(caja.dataset.ancho), Number(caja.dataset.alto));
+      img.alt = alt;
+      img.decoding = 'async';
+      if ('prioridad' in caja.dataset) img.fetchPriority = 'high';
+      else img.loading = 'lazy';
+      img.sizes = caja.dataset.sizes;
+      img.srcset = srcset;
+      img.src = src;
+      caja.append(img);
+      caja.removeAttribute('data-fotos');
+    }
+  })();
+</script>

@@ -1,8 +1,8 @@
 ---
-import { getImage } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import { getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { todosLosTalleres, fechaTexto } from '../../lib/talleres';
+import { todosLosTalleres, fechaTexto, accionReserva } from '../../lib/talleres';
 import Galeria from '../../components/Galeria';
 import Carrusel from '../../components/Carrusel';
 import Logo from '../../assets/logo-ogiterapia.svg';
@@ -18,12 +18,16 @@ const { taller } = Astro.props;
 const d = taller.data;
 const colaborador = d.colaborador ? await getEntry(d.colaborador) : undefined;
 const { Content } = await render(taller);
-const galeria = await fotosParaGaleria(d.fotos);
 const futuro = d.estado !== 'pasado';
 const unicas = [...(d.portada ? [d.portada] : []), ...d.fotos].filter((x, i, a) => a.findIndex((y) => y.alt === x.alt && y.src.width === x.src.width && y.src.height === x.src.height) === i);
-const carrusel = await fotosParaCarrusel(unicas.slice(0, 6));
+// Arriba, unas pocas fotos en el carrusel; el resto, en la galería de abajo, sin repetir ninguna.
+const EN_CARRUSEL = 4;
+const carrusel = await fotosParaCarrusel(unicas.slice(0, EN_CARRUSEL));
+const galeria = await fotosParaGaleria(unicas.slice(EN_CARRUSEL));
 const reservable = d.estado === 'abierto' && d.enlacePago;
-const cta = reservable ? { href: d.enlacePago!, texto: 'Reservar plaza' } : undefined;
+// En un taller futuro el botón flotante lleva al bloque de reserva de esta misma página,
+// donde están el precio y las condiciones antes de pagar.
+const cta = futuro ? { href: '#reserva', texto: accionReserva(taller).texto } : undefined;
 const eventoLD = {
   '@context': 'https://schema.org',
   '@type': 'Event',
@@ -51,7 +55,15 @@ const og = d.portada ? await getImage({ src: d.portada.src, width: 1200, format:
       <div class="baldosa foto">
         {carrusel.length > 0
           ? <Carrusel client:visible fotos={carrusel} etiqueta={`Fotos de ${d.titulo}`} prioridad />
-          : <div class="sin-foto"><Logo aria-hidden="true" /><p class="etiqueta">Fotos muy pronto</p></div>}
+          : (
+            <div class="sin-foto">
+              <div class="logos">
+                <Logo aria-hidden="true" />
+                {colaborador?.data.logo && <Image src={colaborador.data.logo} alt={colaborador.data.nombre} width={360} class="colab" />}
+              </div>
+              <p class="etiqueta">Fotos muy pronto</p>
+            </div>
+          )}
       </div>
     </header>
 
@@ -64,7 +76,7 @@ const og = d.portada ? await getImage({ src: d.portada.src, width: 1200, format:
     </dl>
 
     {futuro && (
-      <section class="reserva baldosa" aria-labelledby="titulo-reserva">
+      <section class="reserva baldosa" id="reserva" aria-labelledby="titulo-reserva" data-sin-flotante>
         <h2 id="titulo-reserva" class="etiqueta">Reserva</h2>
         {reservable && (
           <>
@@ -103,7 +115,7 @@ const og = d.portada ? await getImage({ src: d.portada.src, width: 1200, format:
 
     {galeria.length > 0 && (
       <section class="fotos" aria-labelledby="fotos">
-        <h2 id="fotos">Fotos del taller</h2>
+        <h2 id="fotos">Más fotos del taller</h2>
         <Galeria client:visible fotos={galeria} titulo={d.titulo} />
       </section>
     )}
@@ -121,8 +133,10 @@ const og = d.portada ? await getImage({ src: d.portada.src, width: 1200, format:
 <style>
   .titulo { font-size: clamp(44px, 5.4vw, 84px); text-wrap: balance; }
   .etiqueta a { text-decoration: underline; }
-  .sin-foto { height: 100%; display: grid; place-items: center; align-content: center; gap: 20px; background: var(--cian-claro); color: var(--granate); }
-  .sin-foto :global(svg) { width: 32%; height: auto; }
+  .sin-foto { height: 100%; display: grid; place-items: center; align-content: center; gap: 28px; background: var(--harina); color: var(--granate); }
+  .logos { display: flex; align-items: center; justify-content: center; gap: clamp(24px, 6vw, 64px); width: 80%; }
+  .logos :global(svg) { width: 34%; height: auto; flex: none; }
+  .logos :global(.colab) { width: 40%; height: auto; mix-blend-mode: multiply; }
   .datos { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--hueco); }
   .datos div { background: var(--harina); border-radius: var(--radio); padding: 22px 24px; }
   .datos dd { margin: 10px 0 0; font: 400 26px/1.15 var(--serif); }

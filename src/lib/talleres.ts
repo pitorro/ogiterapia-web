@@ -32,3 +32,26 @@ export function temporada(t: Taller): string {
   const inicio = t.data.fecha.getUTCMonth() >= 7 ? y : y - 1;
   return `${inicio}-${inicio + 1}`;
 }
+
+/** Situación de la reserva de un taller futuro, en palabras para el público. */
+export function estadoReserva(t: Taller): string {
+  const { estado, enlacePago } = t.data;
+  if (estado === 'abierto' && enlacePago) return 'Quedan plazas';
+  if (estado === 'completo') return 'Completo, con lista de espera';
+  return 'Reservas muy pronto';
+}
+
+/** Qué botón ofrecer para un taller futuro: siempre lleva al bloque de reserva de su ficha. */
+export function accionReserva(t: Taller): { texto: string; href: string } {
+  const { estado, enlacePago } = t.data;
+  const href = `/talleres/${t.id}/#reserva`;
+  if (estado === 'abierto' && enlacePago) return { texto: 'Reservar plaza', href };
+  if (estado === 'completo') return { texto: 'Apuntarme a la lista de espera', href };
+  return { texto: 'Ver el taller', href: `/talleres/${t.id}/` };
+}
+
+/** «Obrador de Basquery, Bilbao. 70 € por persona.» */
+export function lugarYPrecio(t: Taller): string {
+  const { lugar, precio } = t.data;
+  return precio ? `${lugar}. ${precio} € por persona.` : `${lugar}.`;
+}

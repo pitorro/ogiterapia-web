@@ -1,11 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Carrusel from '../components/Carrusel';
+import FotoAleatoria from '../components/FotoAleatoria.astro';
+import ElegirFotos from '../components/ElegirFotos.astro';
 import TarjetaTaller from '../components/TarjetaTaller.astro';
 import Preguntas from '../components/Preguntas.astro';
 import { fotosParaCarrusel } from '../lib/imagenes';
-import { todosLosTalleres, esFuturo, fechaTexto } from '../lib/talleres';
+import { todosLosTalleres, esFuturo, fechaTexto, estadoReserva, accionReserva, lugarYPrecio } from '../lib/talleres';
 import { SITIO } from '../consts';
 
 import i0 from '../content/talleres/22-de-junio-curso-de-pan-en-basquery-pan-en-casa-con-masa-madre/img/IMG_1442-e1553453725201.jpg';
@@ -24,6 +25,11 @@ import i12 from '../content/talleres/focaccia-y-chapata/img/IMG-9103.jpg';
 import i13 from '../content/talleres/taller-pan-rustico-basquery/img/IMG_1898.jpg';
 import i14 from '../content/talleres/taller-pan-rustico-basquery/img/IMG_1550-1.jpg';
 import i15 from '../content/talleres/focaccia-y-chapata/img/IMG-9112.jpg';
+import i16 from '../content/talleres/pan-en-casa-con-masa-madre-diciembre-2026/img/panes-horneados.jpg';
+import i17 from '../content/talleres/pan-en-casa-con-masa-madre-diciembre-2026/img/horno.jpg';
+import i18 from '../content/talleres/pan-en-casa-con-masa-madre-diciembre-2026/img/amasando.jpg';
+import i19 from '../content/talleres/pan-en-casa-con-masa-madre-diciembre-2026/img/boleando.jpg';
+import i20 from '../content/talleres/pan-en-casa-con-masa-madre-diciembre-2026/img/mesa-preparada.jpg';
 
 const f = (src: ImageMetadata, alt: string) => ({ src, alt });
 
@@ -33,6 +39,8 @@ const panes = await fotosParaCarrusel([
   f(i2, 'Hogazas de pan rústico recién horneadas sobre una rejilla'),
   f(i3, 'Tres bollos de mantequilla rellenos sobre una rejilla'),
   f(i4, 'Panes de semillas en molde recién horneados'),
+  f(i16, 'Estantería con hogazas de masa madre recién horneadas'),
+  f(i17, 'Hogazas dentro del horno de suela del obrador'),
 ]);
 const manos = await fotosParaCarrusel([
   f(i5, 'Participantes mezclando la masa en la mesa del obrador'),
@@ -40,11 +48,14 @@ const manos = await fotosParaCarrusel([
   f(i7, 'Manos aplanando una masa con semillas'),
   f(i8, 'Participantes colocando las masas en moldes'),
   f(i9, 'Pintando con huevo una bandeja de bollos'),
+  f(i18, 'Participantes con delantal trabajando sus masas a los dos lados de la mesa'),
+  f(i19, 'Manos boleando una masa sobre la mesa de madera'),
 ]);
 const obrador = await fotosParaCarrusel([
   f(i10, 'El obrador de Basquery con la mesa preparada para el taller'),
   f(i11, 'Mesa larga del obrador con bandejas de bollos formados'),
   f(i12, 'Participantes con boles de harina y agua en la mesa del obrador'),
+  f(i20, 'Mesa de obrador preparada con boles, vasos medidores, básculas y harina'),
 ]);
 const llevas = await fotosParaCarrusel([
   f(i13, 'Una hogaza de pan rústico sujeta en la mano'),
@@ -56,6 +67,9 @@ const talleres = await todosLosTalleres();
 const proximo = talleres.filter(esFuturo).at(-1);
 const anteriores = talleres.filter((t) => !esFuturo(t)).slice(0, 6);
 const colaboradores = await getCollection('colaboradores');
+const accion = proximo ? accionReserva(proximo) : undefined;
+// Con un taller abierto, el botón flotante lleva directamente a su reserva.
+const cta = proximo && proximo.data.estado === 'abierto' && proximo.data.enlacePago ? accion : undefined;
 
 const preguntas = [
   { p: '¿Hace falta experiencia?', r: '<p>No. Los talleres están pensados para empezar desde cero, y quien ya hace pan en casa siempre se lleva algún truco nuevo.</p>' },
@@ -67,7 +81,7 @@ const preguntas = [
   { p: '¿Y si tengo alguna alergia?', r: '<p>En el obrador se trabaja con harinas con gluten, semillas, frutos secos, huevo y lácteos. Escríbeme antes de reservar y lo vemos.</p>' },
 ];
 ---
-<Base descripcion="Talleres prácticos de pan con masa madre en Bilbao: aprende a hacer buen pan en casa, con tus manos y tu horno.">
+<Base cta={cta} descripcion="Talleres prácticos de pan con masa madre en Bilbao: aprende a hacer buen pan en casa, con tus manos y tu horno.">
   <h1 class="visually-hidden">ogiterapia, talleres de pan con masa madre en Bilbao</h1>
 
   <div class="baldosas">
@@ -77,7 +91,7 @@ const preguntas = [
         <p class="frase">Mañanas de obrador para aprender a hacer buen pan en casa. Amasas, formas y horneas tú, con tus manos.</p>
         <p class="etiqueta">Bilbao, desde 2019</p>
       </div>
-      <div class="baldosa foto"><Carrusel client:visible fotos={panes} etiqueta="Panes de los talleres" prioridad /></div>
+      <div class="baldosa foto"><FotoAleatoria fotos={panes} prioridad /></div>
     </section>
 
     <section class="fila invertida" aria-labelledby="b2">
@@ -86,7 +100,7 @@ const preguntas = [
         <p class="frase">De 9:00 a 14:00 con las manos en la masa: mezclas, amasas, formas, esperas a que fermente y lo horneas.</p>
         <p class="etiqueta">Cinco horas, doce personas</p>
       </div>
-      <div class="baldosa foto"><Carrusel client:visible fotos={manos} etiqueta="Manos en la masa durante un taller" /></div>
+      <div class="baldosa foto"><FotoAleatoria fotos={manos} /></div>
     </section>
 
     <section class="fila" aria-labelledby="b3">
@@ -95,7 +109,7 @@ const preguntas = [
         <p class="frase">En un obrador de verdad, casi siempre el de Basquery en Bilbao, entre sacos de harina, mesas de madera y hornos de panadería.</p>
         <p class="etiqueta">Obrador de Basquery, Bilbao</p>
       </div>
-      <div class="baldosa foto"><Carrusel client:visible fotos={obrador} etiqueta="El obrador" /></div>
+      <div class="baldosa foto"><FotoAleatoria fotos={obrador} /></div>
     </section>
 
     <section class="fila invertida" aria-labelledby="b4">
@@ -104,21 +118,25 @@ const preguntas = [
         <p class="frase">Tu pan, un poco de masa madre para seguir en casa y la hoja de mano con todas las recetas.</p>
         <p class="etiqueta">Sin experiencia previa</p>
       </div>
-      <div class="baldosa foto"><Carrusel client:visible fotos={llevas} etiqueta="Lo que te llevas del taller" /></div>
+      <div class="baldosa foto"><FotoAleatoria fotos={llevas} /></div>
     </section>
 
     <section class="fila" aria-label="Quién está detrás y próximo taller">
       <div class="baldosa texto harina">
         <h2 class="etiqueta">¿Quién está detrás?</h2>
         <p class="frase">Soy Edu. Hago pan con masa madre desde hace años y desde 2019 lo comparto en talleres. <em>Ogi</em> significa pan en euskera.</p>
-        <a class="etiqueta" href="/sobre/">Sobre ogiterapia</a>
+        <a class="etiqueta enlace" href="/sobre/">Sobre ogiterapia</a>
       </div>
-      <div class="baldosa texto granate" id="proximo">
+      <div class="baldosa texto granate" id="proximo" data-sin-flotante>
         <h2 class="etiqueta">Próximo taller</h2>
-        {proximo ? (
+        {proximo && accion ? (
           <>
-            <p class="frase"><a href={`/talleres/${proximo.id}/`}>{proximo.data.titulo}</a></p>
-            <a class="boton cian" href={`/talleres/${proximo.id}/`}>{fechaTexto(proximo)}</a>
+            <div class="taller">
+              <p class="frase"><a href={`/talleres/${proximo.id}/`}>{proximo.data.titulo}</a></p>
+              <p class="cuando"><time datetime={proximo.data.fecha.toISOString().slice(0, 10)}>{fechaTexto(proximo)}</time>. {lugarYPrecio(proximo)}</p>
+              <p class="etiqueta">{estadoReserva(proximo)}</p>
+            </div>
+            <a class="boton cian" href={accion.href}>{accion.texto}</a>
           </>
         ) : (
           <>
@@ -129,16 +147,17 @@ const preguntas = [
       </div>
     </section>
   </div>
+  <ElegirFotos />
 
   <section class="seccion" aria-labelledby="titulo-anteriores">
     <div class="cabeza">
       <h2 id="titulo-anteriores">Talleres anteriores</h2>
-      <a class="etiqueta" href="/talleres/">Ver todos</a>
+      <a class="boton borde" href="/talleres/">Ver todos los talleres</a>
     </div>
     <div class="tarjetas">{anteriores.map((t) => <TarjetaTaller taller={t} />)}</div>
   </section>
 
-  <section class="seccion" aria-labelledby="titulo-preguntas">
+  <section class="seccion faq" aria-labelledby="titulo-preguntas">
     <div class="cabeza"><h2 id="titulo-preguntas">Preguntas</h2></div>
     <Preguntas preguntas={preguntas} />
   </section>
@@ -160,14 +179,22 @@ const preguntas = [
 
 <style>
   .seccion { padding: 96px var(--hueco) 0; }
-  .cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 0 8px 24px; }
+  .cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; padding: 0 8px 24px; }
   .cabeza h2 { font-size: clamp(44px, 6vw, 88px); }
   .tarjetas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px var(--hueco); }
   @media (max-width: 900px) { .tarjetas { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 560px) { .tarjetas { grid-template-columns: 1fr; } }
   .granate a:not(.boton) { color: inherit; text-decoration-thickness: 1px; }
   .granate .frase a { text-decoration: none; }
+  .taller { display: grid; gap: 14px; justify-items: center; }
+  .cuando { margin: 0; max-width: 30ch; }
+  .enlace { display: inline-block; padding: 13px 4px; }
   .granate .frase a:hover { text-decoration: underline; text-underline-offset: 6px; }
+  @media (min-width: 900px) {
+    .faq { display: grid; grid-template-columns: 1fr 2fr; align-items: start; }
+    .faq .cabeza { position: sticky; top: 24px; }
+  }
+  .banda li a { display: inline-block; padding: 4px 0; }
   .banda { background: var(--trigo); border-radius: var(--radio); padding: clamp(32px, 5vw, 64px) clamp(24px, 4vw, 48px); }
   .banda h2 { font-size: clamp(34px, 4vw, 56px); max-width: 14em; }
   .banda ul { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; }

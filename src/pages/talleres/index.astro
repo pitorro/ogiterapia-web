@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import TarjetaTaller from '../../components/TarjetaTaller.astro';
-import { todosLosTalleres, esFuturo, temporada } from '../../lib/talleres';
+import { todosLosTalleres, esFuturo, temporada, fechaTexto, estadoReserva, accionReserva, lugarYPrecio } from '../../lib/talleres';
 import { SITIO } from '../../consts';
 
 const talleres = await todosLosTalleres();
@@ -17,16 +17,31 @@ const porTemporada = Map.groupBy(pasados, temporada);
         <p class="frase">Talleres prácticos de pan con masa madre, de cinco horas y con doce personas como máximo. Aquí están las próximas fechas y todos los que hemos hecho.</p>
         <p class="etiqueta">{talleres.length} talleres desde 2019</p>
       </div>
-      <div class="baldosa texto granate">
+      <div class="baldosa texto granate lista" data-sin-flotante>
         <h2 id="titulo-proximos" class="etiqueta">Próximas fechas</h2>
         {proximos.length > 0 ? (
-          <ul class="proximos">
-            {proximos.map((t) => <li><a class="frase" href={`/talleres/${t.id}/`}>{t.data.titulo}</a></li>)}
-          </ul>
+          <>
+            <ul class="proximos">
+              {proximos.map((t) => {
+                const accion = accionReserva(t);
+                return (
+                  <li>
+                    <p class="etiqueta"><time datetime={t.data.fecha.toISOString().slice(0, 10)}>{fechaTexto(t)}</time></p>
+                    <h3 class="nombre"><a href={`/talleres/${t.id}/`}>{t.data.titulo}</a></h3>
+                    <p class="detalle">{lugarYPrecio(t)} {estadoReserva(t)}.</p>
+                    <a class="boton cian" href={accion.href}>{accion.texto}</a>
+                  </li>
+                );
+              })}
+            </ul>
+            <a class="etiqueta instagram" href={SITIO.instagram} rel="me">Avisos de nuevas fechas en {SITIO.instagramUsuario}</a>
+          </>
         ) : (
-          <p class="frase">Estoy preparando las próximas fechas. Salen primero en Instagram.</p>
+          <>
+            <p class="frase">Estoy preparando las próximas fechas. Salen primero en Instagram.</p>
+            <a class="boton cian" href={SITIO.instagram} rel="me">Seguir a {SITIO.instagramUsuario}</a>
+          </>
         )}
-        <a class="boton cian" href={SITIO.instagram} rel="me">Seguir a {SITIO.instagramUsuario}</a>
       </div>
     </section>
   </div>
@@ -43,9 +58,16 @@ const porTemporada = Map.groupBy(pasados, temporada);
 </Base>
 
 <style>
-  .proximos { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-  .proximos a { color: inherit; text-decoration: none; }
-  .proximos a:hover { text-decoration: underline; text-underline-offset: 6px; }
+  .lista { gap: 28px; }
+  .fila > .lista { aspect-ratio: auto; min-height: 100%; }
+  .proximos { list-style: none; margin: 0; padding: 0; display: grid; gap: 36px; width: 100%; }
+  .proximos li { display: grid; gap: 10px; justify-items: center; }
+  .proximos li + li { border-top: 1px solid rgb(255 255 255 / .25); padding-top: 36px; }
+  .nombre { font-size: clamp(30px, 2.8vw, 42px); text-wrap: balance; }
+  .nombre a { color: inherit; text-decoration: none; }
+  .nombre a:hover { text-decoration: underline; text-underline-offset: 6px; }
+  .detalle { margin: 0 0 6px; max-width: 34ch; }
+  .instagram { color: inherit; padding: 13px 4px; }
   .anteriores { padding: 96px var(--hueco) 0; }
   .grande { font-size: clamp(44px, 6vw, 88px); padding: 0 8px; }
   .temporada { padding: 48px 8px 20px; border-bottom: 1px solid var(--granate); margin: 0 0 24px; }

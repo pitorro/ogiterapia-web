@@ -22,7 +22,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; scroll-padding-bottom: 100px; }
 body {
   margin: 0; min-height: 100vh; display: flex; flex-direction: column;
   background: var(--blanco); color: var(--granate);
@@ -80,8 +80,8 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; 
 .carrusel .flecha { position: absolute; top: 50%; translate: 0 -50%; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: var(--blanco); cursor: pointer; filter: drop-shadow(0 1px 3px rgb(0 0 0 / .45)); }
 .carrusel .flecha.ant { left: 12px; }
 .carrusel .flecha.sig { right: 12px; }
-.carrusel .puntos { position: absolute; bottom: 14px; left: 0; right: 0; display: flex; justify-content: center; gap: 2px; margin: 0; padding: 0; list-style: none; }
-.carrusel .puntos button { width: 22px; height: 22px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; padding: 0; }
+.carrusel .puntos { position: absolute; bottom: 4px; left: 0; right: 0; display: flex; justify-content: center; gap: 0; margin: 0; padding: 0; list-style: none; }
+.carrusel .puntos button { width: 32px; height: 44px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; padding: 0; }
 .carrusel .puntos button::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: rgb(255 255 255 / .55); box-shadow: 0 0 2px rgb(0 0 0 / .4); transition: background .2s, scale .2s; }
 .carrusel .puntos button[aria-current='true']::after { background: var(--blanco); scale: 1.25; }
 
