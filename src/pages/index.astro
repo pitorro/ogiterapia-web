@@ -18,8 +18,6 @@ import i6 from '../content/talleres/taller-pan-rustico-basquery/img/IMG_1888.jpg
 import i7 from '../content/talleres/pan-de-semillas-y-pan-de-maiz/img/IMG-8356.jpg';
 import i8 from '../content/talleres/taller-pan-rustico-basquery/img/IMG_1891.jpg';
 import i9 from '../content/talleres/bollos-y-brioche/img/e381aa75-e363-4d20-bda9-e276c6121f45.jpeg';
-import i10 from '../content/talleres/pan-de-semillas-y-pan-de-maiz/img/IMG-8354.jpg';
-import i11 from '../content/talleres/bollos-y-brioche/img/88d4e344-dd5e-45b5-8824-53481e3fcc1a.jpeg';
 import i12 from '../content/talleres/focaccia-y-chapata/img/IMG-9103.jpg';
 import i13 from '../content/talleres/taller-pan-rustico-basquery/img/IMG_1898.jpg';
 import i14 from '../content/talleres/taller-pan-rustico-basquery/img/IMG_1550-1.jpg';
@@ -29,6 +27,7 @@ import i17 from '../content/talleres/pan-en-casa-con-masa-madre-diciembre-2026/i
 import i18 from '../content/talleres/pan-en-casa-con-masa-madre-diciembre-2026/img/amasando.jpg';
 import i19 from '../content/talleres/pan-en-casa-con-masa-madre-diciembre-2026/img/boleando.jpg';
 import i20 from '../content/talleres/pan-en-casa-con-masa-madre-diciembre-2026/img/mesa-preparada.jpg';
+import i21 from '../content/talleres/pan-en-casa-con-masa-madre-diciembre-2026/img/grenados.jpg';
 
 const f = (src: ImageMetadata, alt: string) => ({ src, alt });
 
@@ -39,7 +38,6 @@ const panes = await fotosParaCarrusel([
   f(i3, 'Tres bollos de mantequilla rellenos sobre una rejilla'),
   f(i4, 'Panes de semillas en molde recién horneados'),
   f(i16, 'Estantería con hogazas de masa madre recién horneadas'),
-  f(i17, 'Hogazas dentro del horno de suela del obrador'),
 ]);
 const manos = await fotosParaCarrusel([
   f(i5, 'Participantes mezclando la masa en la mesa del obrador'),
@@ -47,14 +45,14 @@ const manos = await fotosParaCarrusel([
   f(i7, 'Manos aplanando una masa con semillas'),
   f(i8, 'Participantes colocando las masas en moldes'),
   f(i9, 'Pintando con huevo una bandeja de bollos'),
+  f(i12, 'Participantes con boles de harina y agua en la mesa del obrador'),
   f(i18, 'Participantes con delantal trabajando sus masas a los dos lados de la mesa'),
   f(i19, 'Manos boleando una masa sobre la mesa de madera'),
 ]);
 const obrador = await fotosParaCarrusel([
-  f(i10, 'El obrador de Basquery con la mesa preparada para el taller'),
-  f(i11, 'Mesa larga del obrador con bandejas de bollos formados'),
-  f(i12, 'Participantes con boles de harina y agua en la mesa del obrador'),
   f(i20, 'Mesa de obrador preparada con boles, vasos medidores, básculas y harina'),
+  f(i17, 'Hogazas dentro del horno de suela del obrador'),
+  f(i21, 'Hogazas formadas y greñadas sobre la cargadora, a punto de entrar al horno'),
 ]);
 const llevas = await fotosParaCarrusel([
   f(i13, 'Una hogaza de pan rústico sujeta en la mano'),
@@ -71,7 +69,7 @@ const cta = proximo && proximo.data.estado === 'abierto' && proximo.data.enlaceP
 
 const preguntas = [
   { p: '¿Hace falta experiencia?', r: '<p>No. Los talleres están pensados para empezar desde cero, y quien ya hace pan en casa siempre se lleva algún truco nuevo.</p>' },
-  { p: '¿Cuánto dura y cuántas personas somos?', r: '<p>Una mañana, normalmente de 9:00 a 14:00, con siete personas como máximo para que todo el mundo pueda amasar, formar y preguntar.</p>' },
+  { p: '¿Cuánto dura y cuántas personas somos?', r: '<p>Depende del taller: los hay de una mañana y de dos días, y cada uno indica su horario. Somos siete personas como máximo, para que todo el mundo pueda amasar, formar y preguntar.</p>' },
   { p: '¿Qué me llevo a casa?', r: '<p>El pan que hayas hecho, un poco de masa madre para seguir en casa y la hoja de mano con las recetas, los tiempos y las temperaturas.</p>' },
   { p: '¿Cómo reservo una plaza?', r: '<p>Desde la página de cada taller, con tarjeta o Bizum. La plaza queda reservada en cuanto se completa el pago.</p>' },
   { p: '¿Y si el taller está completo?', r: '<p>Puedes apuntarte a la lista de espera. Si se libera una plaza, aviso por orden de inscripción.</p>' },
@@ -86,7 +84,7 @@ const preguntas = [
     <section class="fila" aria-labelledby="b1">
       <div class="baldosa texto">
         <h2 id="b1" class="etiqueta">Talleres de pan con masa madre</h2>
-        <p class="frase">Mañanas de obrador para aprender a hacer buen pan en casa. Amasas, formas y horneas tú, con tus manos.</p>
+        <p class="frase">Talleres en un obrador para aprender a hacer buen pan en casa. Amasas, formas y horneas tú, con tus manos.</p>
         <p class="etiqueta">Bilbao, desde 2019</p>
       </div>
       <div class="baldosa foto"><FotoAleatoria fotos={panes} prioridad /></div>
@@ -95,8 +93,8 @@ const preguntas = [
     <section class="fila invertida" aria-labelledby="b2">
       <div class="baldosa texto">
         <h2 id="b2" class="etiqueta">¿Cómo es un taller?</h2>
-        <p class="frase">De 9:00 a 14:00 con las manos en la masa: mezclas, amasas, formas, esperas a que fermente y lo horneas.</p>
-        <p class="etiqueta">Cinco horas, siete personas</p>
+        <p class="frase">Con las manos en la masa desde el principio: mezclas, amasas, formas, esperas a que fermente y lo horneas.</p>
+        <p class="etiqueta">Siete personas como máximo</p>
       </div>
       <div class="baldosa foto"><FotoAleatoria fotos={manos} /></div>
     </section>
@@ -104,8 +102,8 @@ const preguntas = [
     <section class="fila" aria-labelledby="b3">
       <div class="baldosa texto">
         <h2 id="b3" class="etiqueta">¿Dónde?</h2>
-        <p class="frase">En un obrador de verdad, casi siempre el de Basquery en Bilbao, entre sacos de harina, mesas de madera y hornos de panadería.</p>
-        <p class="etiqueta">Obrador de Basquery, Bilbao</p>
+        <p class="frase">En un obrador de verdad, el de Amasarte Labea, con su mesa de madera y su horno de suela.</p>
+        <p class="etiqueta">Obrador de Amasarte Labea</p>
       </div>
       <div class="baldosa foto"><FotoAleatoria fotos={obrador} /></div>
     </section>

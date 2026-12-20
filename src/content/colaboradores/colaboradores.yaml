@@ -1,9 +1,9 @@
 basquery:
   nombre: Basquery
-  descripcion: Obrador y panadería artesana en Bilbao, donde se han hecho la mayoría de los talleres desde 2019, con David Martín y su equipo.
+  descripcion: Obrador y panadería artesana en Bilbao, donde se hicieron los primeros talleres, desde 2019, con David Martín y su equipo.
   web: https://www.basquery.com
 amasarte-labea:
   nombre: Amasarte Labea
-  descripcion: Obrador donde se celebró el taller de pan con masa madre de diciembre de 2026.
+  descripcion: Obrador donde se hacen los talleres desde diciembre de 2026.
   instagram: https://instagram.com/amasarte_labea
   logo: ./amasarte-labea.png

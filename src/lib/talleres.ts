@@ -50,7 +50,7 @@ export function accionReserva(t: Taller): { texto: string; href: string } {
   return { texto: 'Ver el taller', href: `/talleres/${t.id}/` };
 }
 
-/** «Obrador de Basquery, Bilbao. 80 € por persona.» */
+/** «Obrador de Amasarte Labea. 80 € por persona.» */
 export function lugarYPrecio(t: Taller): string {
   const { lugar, precio } = t.data;
   return precio ? `${lugar}. ${precio} € por persona.` : `${lugar}.`;
