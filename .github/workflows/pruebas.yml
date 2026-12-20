@@ -1,0 +1,74 @@
+name: Subir a pruebas (nueva.ogiterapia.com)
+
+# Genera la web y la sube por SFTP a la carpeta del subdominio de pruebas en IONOS.
+# Necesita los secretos SFTP_HOST, SFTP_USER y SFTP_PASSWORD (Settings → Secrets and
+# variables → Actions). La carpeta se puede cambiar con la variable SFTP_DIR; si no
+# existe, se usa «nueva-web». Sin secretos, el trabajo no hace nada.
+
+on:
+  push:
+    branches: [claude/peaceful-curie-ec16qr]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pruebas
+  cancel-in-progress: true
+
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    env:
+      SFTP_HOST: ${{ secrets.SFTP_HOST }}
+      SFTP_USER: ${{ secrets.SFTP_USER }}
+      SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+      SFTP_DIR: ${{ vars.SFTP_DIR || 'nueva-web' }}
+    steps:
+      - name: ¿Están los secretos?
+        id: secretos
+        run: |
+          if [ -z "$SFTP_HOST" ] || [ -z "$SFTP_USER" ] || [ -z "$SFTP_PASSWORD" ]; then
+            echo "Faltan los secretos SFTP: no se sube nada."
+            echo "hay=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "hay=si" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.secretos.outputs.hay == 'si'
+        uses: actions/checkout@v4
+
+      - if: steps.secretos.outputs.hay == 'si'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - if: steps.secretos.outputs.hay == 'si'
+        name: Generar la web
+        run: |
+          npm ci
+          npm run build
+
+      - if: steps.secretos.outputs.hay == 'si'
+        name: Marcar como versión de pruebas (fuera de Google)
+        run: |
+          printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
+          printf '<IfModule mod_headers.c>\n  Header set X-Robots-Tag "noindex, nofollow"\n</IfModule>\n' > dist/.htaccess
+
+      - if: steps.secretos.outputs.hay == 'si'
+        name: Subir por SFTP
+        run: |
+          # Protección: nunca en la raíz del alojamiento, donde está el WordPress actual.
+          case "$SFTP_DIR" in
+            ""|"/"|"."|"./"|*..*) echo "Carpeta de destino no válida: $SFTP_DIR"; exit 1 ;;
+          esac
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          conectar() { lftp -u "$SFTP_USER","$SFTP_PASSWORD" -e "set sftp:auto-confirm yes; set net:max-retries 3; $1; bye" "sftp://$SFTP_HOST"; }
+          conectar "mkdir -p -f \"$SFTP_DIR\""
+          # Protección: si la carpeta tiene un WordPress, no se toca.
+          if conectar "cls -1 \"$SFTP_DIR\"" | grep -q 'wp-config\.php$'; then
+            echo "La carpeta $SFTP_DIR contiene un WordPress: no se sube nada."; exit 1
+          fi
+          conectar "mirror --reverse --delete --verbose=1 dist/ \"$SFTP_DIR\""
