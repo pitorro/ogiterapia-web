@@ -6,13 +6,13 @@ import { SITIO } from '../../consts';
 const talleres = await todosLosTalleres();
 const proximos = talleres.filter(esFuturo).reverse();
 ---
-<Base titulo="Talleres" descripcion="Talleres de pan con masa madre en Bilbao: próximas fechas, precio y reserva.">
+<Base titulo="Talleres" descripcion="Talleres de pan con masa madre en Algorta (Getxo), junto a Bilbao: próximas fechas, precio y reserva.">
   <div class="baldosas">
     <section class="fila" id="proximos" aria-labelledby="titulo-proximos">
       <div class="baldosa texto">
         <h1 class="etiqueta">Talleres</h1>
         <p class="frase">Talleres prácticos de pan con masa madre, con siete personas como máximo. Aquí tienes las próximas fechas.</p>
-        <p class="etiqueta">Bilbao</p>
+        <p class="etiqueta">Algorta, Getxo</p>
       </div>
       <div class="baldosa texto granate lista" data-sin-flotante>
         <h2 id="titulo-proximos" class="etiqueta">Próximas fechas</h2>

@@ -4,7 +4,7 @@ resumen: "Conceptos básicos, harinas e hidratación y cuatro maneras de organiz
 fecha: 2026-12-10
 fechaFin: 2026-12-11
 colaborador: amasarte-labea
-lugar: "Obrador de Amasarte Labea"
+lugar: "Obrador de Amasarte Labea, Algorta"
 portada:
   src: ./img/panes-horneados.jpg
   alt: "Estantería metálica con las hogazas de masa madre recién horneadas, algunas envueltas en papel"
