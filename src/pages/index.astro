@@ -1,5 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import FotoAleatoria from '../components/FotoAleatoria.astro';
 import ElegirFotos from '../components/ElegirFotos.astro';
@@ -62,7 +61,6 @@ const llevas = await fotosParaCarrusel([
 
 const talleres = await todosLosTalleres();
 const proximo = talleres.filter(esFuturo).at(-1);
-const colaboradores = await getCollection('colaboradores');
 const accion = proximo ? accionReserva(proximo) : undefined;
 // Con un taller abierto, el botón flotante lleva directamente a su reserva.
 const cta = proximo && proximo.data.estado === 'abierto' && proximo.data.enlacePago ? accion : undefined;
@@ -150,19 +148,6 @@ const preguntas = [
     <Preguntas preguntas={preguntas} />
   </section>
 
-  <section class="seccion obradores" aria-labelledby="titulo-obradores">
-    <div class="banda">
-      <h2 id="titulo-obradores">Obradores que nos abren la puerta</h2>
-      <ul>
-        {colaboradores.map((c) => (
-          <li>
-            <a href={c.data.web ?? c.data.instagram}>{c.data.nombre}</a>
-            <p>{c.data.descripcion}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
 </Base>
 
 <style>
@@ -179,10 +164,4 @@ const preguntas = [
     .faq { display: grid; grid-template-columns: 1fr 2fr; align-items: start; }
     .faq .cabeza { position: sticky; top: 24px; }
   }
-  .banda li a { display: inline-block; padding: 4px 0; }
-  .banda { background: var(--trigo); border-radius: var(--radio); padding: clamp(32px, 5vw, 64px) clamp(24px, 4vw, 48px); }
-  .banda h2 { font-size: clamp(34px, 4vw, 56px); max-width: 14em; }
-  .banda ul { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; }
-  .banda li a { font: 400 32px/1.1 var(--serif); }
-  .banda li p { margin-top: 10px; max-width: 46ch; }
 </style>
