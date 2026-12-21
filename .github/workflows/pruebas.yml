@@ -55,7 +55,7 @@ jobs:
         name: Marcar como versión de pruebas (fuera de Google)
         run: |
           printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
-          printf '<IfModule mod_headers.c>\n  Header set X-Robots-Tag "noindex, nofollow"\n</IfModule>\n' > dist/.htaccess
+          printf '<IfModule mod_headers.c>\n  Header set X-Robots-Tag "noindex, nofollow"\n</IfModule>\n' >> dist/.htaccess
 
       - if: steps.secretos.outputs.hay == 'si'
         name: Subir por SFTP

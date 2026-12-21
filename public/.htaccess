@@ -1,0 +1,14 @@
+# Codificación de las páginas
+AddDefaultCharset utf-8
+
+<IfModule mod_headers.c>
+  # Las páginas se comprueban siempre con el servidor, para no mostrar una versión vieja
+  # que apunte a estilos o imágenes que ya no existen.
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Los recursos llevan una huella en el nombre: si cambian, cambia el nombre.
+  <If "%{REQUEST_URI} =~ m#^/_astro/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>
