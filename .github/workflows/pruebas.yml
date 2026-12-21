@@ -71,4 +71,8 @@ jobs:
           if conectar "cls -1 \"$SFTP_DIR\"" | grep -q 'wp-config\.php$'; then
             echo "La carpeta $SFTP_DIR contiene un WordPress: no se sube nada."; exit 1
           fi
+          # En tres pasadas, para que la web no se vea rota mientras se sube:
+          # 1) los recursos nuevos (CSS, JS, imágenes), 2) las páginas, 3) borrar lo que sobra.
+          conectar "mirror --reverse --verbose=1 dist/_astro/ \"$SFTP_DIR/_astro\""
+          conectar "mirror --reverse --verbose=1 dist/ \"$SFTP_DIR\""
           conectar "mirror --reverse --delete --verbose=1 dist/ \"$SFTP_DIR\""
