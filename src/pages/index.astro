@@ -29,6 +29,18 @@ import i19 from '../content/talleres/pan-en-casa-con-masa-madre-diciembre-2026/i
 import i20 from '../content/talleres/pan-en-casa-con-masa-madre-diciembre-2026/img/mesa-preparada.jpg';
 import i21 from '../content/talleres/pan-en-casa-con-masa-madre-diciembre-2026/img/grenados.jpg';
 
+import s1 from '../assets/sobre/hogaza.jpg';
+import s2 from '../assets/sobre/rollos-de-canela.jpg';
+import s3 from '../assets/sobre/rollos-glaseados.jpg';
+import s4 from '../assets/sobre/trenza-brioche.jpg';
+import s5 from '../assets/sobre/hogazas-rejilla.jpg';
+import s6 from '../assets/sobre/brioche.jpg';
+import s7 from '../assets/sobre/brioche-2.jpg';
+import s8 from '../assets/sobre/hogaza-detalle.jpg';
+import s9 from '../assets/sobre/masa-madre-refresco.jpg';
+import s10 from '../assets/sobre/masa-madre-bote.jpg';
+import s11 from '../assets/sobre/masa-madre-bol.jpg';
+import s12 from '../assets/sobre/edu-en-un-taller.jpg';
 const f = (src: ImageMetadata, alt: string) => ({ src, alt });
 
 const panes = await fotosParaCarrusel([
@@ -38,6 +50,14 @@ const panes = await fotosParaCarrusel([
   f(i3, 'Tres bollos de mantequilla rellenos sobre una rejilla'),
   f(i4, 'Panes de semillas en molde recién horneados'),
   f(i16, 'Estantería con hogazas de masa madre recién horneadas'),
+  f(s1, 'Hogaza de masa madre vista desde arriba, con la corteza abierta y muy tostada'),
+  f(s2, 'Bandeja de rollos de canela recién sacada del horno'),
+  f(s3, 'Rollos de canela glaseados'),
+  f(s4, 'Trenza de brioche con almendra picada y azúcar glas, sujeta en la mano'),
+  f(s5, 'Dos hogazas de masa madre enfriándose sobre una rejilla'),
+  f(s6, 'Brioches trenzados en molde, brillantes y recién horneados'),
+  f(s7, 'Brioches trenzados enfriándose sobre una rejilla'),
+  f(s8, 'Corteza de una hogaza de masa madre vista de cerca'),
 ]);
 const manos = await fotosParaCarrusel([
   f(i5, 'Participantes mezclando la masa en la mesa del obrador'),
@@ -48,6 +68,7 @@ const manos = await fotosParaCarrusel([
   f(i12, 'Participantes con boles de harina y agua en la mesa del obrador'),
   f(i18, 'Participantes con delantal trabajando sus masas a los dos lados de la mesa'),
   f(i19, 'Manos boleando una masa sobre la mesa de madera'),
+  f(s12, 'Edu, con delantal, explicando durante un taller junto a boles de harina'),
 ]);
 const obrador = await fotosParaCarrusel([
   f(i20, 'Mesa de obrador preparada con boles, vasos medidores, básculas y harina'),
@@ -57,6 +78,9 @@ const obrador = await fotosParaCarrusel([
 const llevas = await fotosParaCarrusel([
   f(i13, 'Una hogaza de pan rústico sujeta en la mano'),
   f(i14, 'Tarro de masa madre activa, llena de burbujas'),
+  f(s9, 'Bote de masa madre refrescada en proporción 1:20:20, con la hora apuntada'),
+  f(s10, 'Bote de masa madre activa, llena de burbujas, con la proporción y la hora apuntadas'),
+  f(s11, 'Masa madre recién refrescada en un bol, con las primeras burbujas'),
   f(i15, 'Cuatro chapatas enharinadas sobre una rejilla'),
 ]);
 

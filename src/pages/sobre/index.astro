@@ -2,21 +2,41 @@
 import { Image } from 'astro:assets';
 import Texto from '../../layouts/Texto.astro';
 import { SITIO } from '../../consts';
-import foto from '../../content/talleres/taller-pan-rustico-basquery/img/IMG_1550-1.jpg';
+import Galeria from '../../components/Galeria';
+import { fotosParaGaleria } from '../../lib/imagenes';
+import edu from '../../assets/sobre/edu-en-un-taller.jpg';
+import rollos from '../../assets/sobre/rollos-de-canela.jpg';
+import hogaza from '../../assets/sobre/hogaza.jpg';
+import trenza from '../../assets/sobre/trenza-brioche.jpg';
+import refresco from '../../assets/sobre/masa-madre-refresco.jpg';
+import hogazas from '../../assets/sobre/hogazas-rejilla.jpg';
+import brioche from '../../assets/sobre/brioche.jpg';
+
+const pan = await fotosParaGaleria([
+  { src: hogaza, alt: 'Hogaza de masa madre vista desde arriba, con la corteza abierta y muy tostada' },
+  { src: rollos, alt: 'Bandeja de rollos de canela recién sacada del horno' },
+  { src: trenza, alt: 'Trenza de brioche con almendra picada y azúcar glas, sujeta en la mano' },
+  { src: refresco, alt: 'Bote de masa madre refrescada en proporción 1:20:20, con la hora apuntada' },
+  { src: hogazas, alt: 'Dos hogazas de masa madre enfriándose sobre una rejilla' },
+  { src: brioche, alt: 'Brioches trenzados en molde, brillantes y recién horneados' },
+]);
 ---
 <Texto titulo="Sobre ogiterapia" descripcion="Quién da los talleres de pan de ogiterapia y cómo son.">
-  <p class="entradilla">Me llamo Edu, soy ingeniero y panadero casero y hago pan en casa desde hace más de 15 años. <em>Ogi</em> significa «pan» en euskera, y ogiterapia es eso: la calma de amasar, esperar y hornear.</p>
+  <p class="entradilla">Soy Edu, ingeniero y panadero casero, y hago pan en casa desde hace más de 15 años. <em>Ogi</em> significa «pan» en euskera, y ogiterapia es eso: la calma de amasar, esperar y hornear.</p>
   <figure>
-    <Image src={foto} alt="Masa madre activa con burbujas en un tarro de cristal" width={760} />
+    <Image src={edu} alt="Edu, con delantal, explicando durante un taller junto a boles de harina" width={760} widths={[380, 760, 1140]} sizes="(max-width: 760px) 100vw, 640px" />
   </figure>
   <h2>Los talleres</h2>
   <p>Empecé a dar talleres en 220 grados, en Gasteiz. Allí conocí a Elena Zudaire, que me transmitió su pasión por la panadería casera y me animó a empezar a enseñar. Después seguí en Mamia, también con Elena.</p>
   <p>He colaborado con La Cocina del Muelle 3, en Bilbao, con Elvira, y con La Sartén de Cordelería, en Getxo. Pasé más de tres años en Basquery, en Bilbao, con David, Ibon y Jonathan, y ahora doy los talleres con Gloria, en el obrador de Amasarte Labea, en Algorta.</p>
   <p>Los grupos son reducidos, para dar una atención personalizada y que cada persona amase, forme y hornee su propio pan. No hace falta experiencia. Te llevas el pan hecho con tus manos, masa madre para cuidarla y alimentarla y todas las respuestas a tus preguntas para repetir en casa.</p>
+  <h2>Pan de casa</h2>
+  <div class="galeria-pan"><Galeria client:visible fotos={pan} titulo="Pan de casa" /></div>
   <h2>Contacto</h2>
   <p>Escríbeme a <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a> o por Instagram en <a href={SITIO.instagram}>{SITIO.instagramUsuario}</a>, donde anuncio las fechas nuevas.</p>
 </Texto>
 <style>
   figure { margin: 32px 0; }
   figure :global(img) { width: 100%; height: auto; }
+  .galeria-pan { margin-top: 20px; }
 </style>
