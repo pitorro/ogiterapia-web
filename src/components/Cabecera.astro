@@ -26,9 +26,7 @@ const grande = actual === '/';
   ul a { text-decoration: none; display: inline-block; padding: 13px 0; }
   ul a:hover, ul a[aria-current='page'] { text-decoration: underline; text-underline-offset: 5px; }
   .logotipo { display: block; font: 400 15vw/0.8 var(--serif); letter-spacing: -0.035em; text-align: center; text-decoration: none; color: var(--granate); white-space: nowrap; padding: 0 0 0.2em; }
-  /* En pantallas apaisadas el logotipo se limita por la altura, para que se vea la primera fila de baldosas. */
-  :global(:root) { --logotipo: min(31.6vw, 30svh); }
-  .logotipo.grande { font-size: var(--logotipo); line-height: .76; padding-bottom: .22em; }
+  .logotipo.grande { font-size: 31.6vw; line-height: .76; padding-bottom: .22em; }
   @media (max-width: 560px) {
     ul { gap: 0 14px; }
     ul li:last-child { display: none; }

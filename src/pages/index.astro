@@ -167,11 +167,6 @@ const preguntas = [
   .tarjetas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px var(--hueco); }
   @media (max-width: 900px) { .tarjetas { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 560px) { .tarjetas { grid-template-columns: 1fr; } }
-  /* En el ordenador, la primera fila de baldosas cabe entera bajo el logotipo. */
-  @media (min-width: 900px) {
-    .baldosas > .fila:first-child { height: min(46vw, calc(100svh - 0.98 * var(--logotipo) - 76px)); }
-    .baldosas > .fila:first-child > .baldosa { aspect-ratio: auto; }
-  }
   .granate a:not(.boton) { color: inherit; text-decoration-thickness: 1px; }
   .granate .frase a { text-decoration: none; }
   .taller { display: grid; gap: 14px; justify-items: center; }
