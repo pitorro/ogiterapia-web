@@ -41,6 +41,7 @@ import s9 from '../assets/sobre/masa-madre-refresco.jpg';
 import s10 from '../assets/sobre/masa-madre-bote.jpg';
 import s11 from '../assets/sobre/masa-madre-bol.jpg';
 import s12 from '../assets/sobre/edu-en-un-taller.jpg';
+import s13 from '../assets/sobre/obrador-amasarte.jpg';
 const f = (src: ImageMetadata, alt: string) => ({ src, alt });
 
 const panes = await fotosParaCarrusel([
@@ -72,6 +73,7 @@ const manos = await fotosParaCarrusel([
 ]);
 const obrador = await fotosParaCarrusel([
   f(i20, 'Mesa de obrador preparada con boles, vasos medidores, básculas y harina'),
+  f(s13, 'El obrador de Amasarte Labea: mesa de madera, estanterías con harinas y hornos de pisos al fondo'),
   f(i17, 'Hogazas dentro del horno de suela del obrador'),
   f(i21, 'Hogazas formadas y greñadas sobre la cargadora, a punto de entrar al horno'),
 ]);
